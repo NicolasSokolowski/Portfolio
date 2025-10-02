@@ -33,11 +33,13 @@ export default {
         "192": "48rem"
       },
       colors: {
-        ice: "#B1C7D5",
-        "blue-ice": "#4EB3F9",
-        "cold-ice": "#316D96",
-        "deep-ice": "#102330",
-        "black-ice": "#2B2B2B"
+        anthracite: "#303030",
+        paper: "#d6dadf"
+      },
+      fontSize: {
+        "10xl": "10rem", // 160px
+        "11xl": "12rem", // 192px
+        "12xl": "14rem" // 224px
       }
     }
   },
