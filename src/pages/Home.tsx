@@ -9,12 +9,10 @@ function Home() {
         <div className="flex h-2/3 justify-start gap-40">
           <div className="ml-20 w-1/2">
             <div className="flex size-full flex-col text-anthracite">
-              <span className="text-center font-licorice text-12xl">
-                Nicolas
-              </span>
-              <span className="text-center font-istok text-7xl font-extrabold">
+              <h1 className="text-center font-licorice text-12xl">Nicolas</h1>
+              <h2 className="text-center font-istok text-7xl font-extrabold">
                 SOKOLOWSKI
-              </span>
+              </h2>
             </div>
           </div>
           <div
@@ -31,7 +29,12 @@ function Home() {
                 loop
               />
             ) : (
-              <img src="/sokolo.png" className="w-full" alt="Sokolo" />
+              <img
+                src="/sokolo.png"
+                className="w-full"
+                alt="Sokolo"
+                draggable="false"
+              />
             )}
           </div>
         </div>
