@@ -20,7 +20,12 @@ function NavBar() {
           >
             QUI SUIS-JE ?
           </button>
-          <li className="flex h-full items-center">PROJETS</li>
+          <button
+            className="flex h-full items-center"
+            onClick={() => navigate("/projects")}
+          >
+            PROJETS
+          </button>
           <li className="flex h-full items-center">SERVICES</li>
           <li className="flex h-full items-center">CONTACT</li>
         </div>
