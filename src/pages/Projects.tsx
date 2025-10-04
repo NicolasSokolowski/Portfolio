@@ -29,7 +29,7 @@ function Projects() {
 
   // Déplacement du fond selon le projet courant
   useEffect(() => {
-    const positions = ["2%", "50%", "98%"];
+    const positions = ["3%", "50%", "95%"];
     setBgPosition(positions[currentProject] || "center");
   }, [currentProject]);
 
@@ -90,7 +90,7 @@ function Projects() {
       </div>
       <div
         className="z-10 flex size-full items-center justify-center space-x-4 bg-[url('/fullcontainers.png')] 
-                   bg-[length:300%] bg-repeat-x transition-all duration-1000 ease-in-out"
+                   bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
         style={{
           backgroundPosition: `${bgPosition} center`
         }}
