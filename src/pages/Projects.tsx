@@ -8,6 +8,7 @@ function Projects() {
   const [trainPosition, setTrainPosition] = useState(0);
   const [isAnimating, setIsAnimating] = useState(true);
   const [stationPositions, setStationPositions] = useState<number[]>([]);
+  const [bgPosition, setBgPosition] = useState("center");
 
   // Recalculer les positions des stations à chaque resize
   useEffect(() => {
@@ -25,6 +26,12 @@ function Projects() {
     window.addEventListener("resize", updatePositions);
     return () => window.removeEventListener("resize", updatePositions);
   }, []);
+
+  // Déplacement du fond selon le projet courant
+  useEffect(() => {
+    const positions = ["0%", "50%", "98%"];
+    setBgPosition(positions[currentProject] || "center");
+  }, [currentProject]);
 
   // Mettre à jour la position initiale du train quand les stations sont prêtes
   useEffect(() => {
@@ -65,7 +72,13 @@ function Projects() {
 
   return (
     <div className="relative h-[92%] overflow-hidden">
-      <div className="flex h-1/2 w-full items-center justify-center space-x-4">
+      <div
+        className="z-10 flex size-full items-center justify-center space-x-4 bg-[url('/fullcontainers.png')] 
+                   bg-[length:300%] bg-repeat-x transition-all duration-1000 ease-in-out"
+        style={{
+          backgroundPosition: `${bgPosition} center`
+        }}
+      >
         {[0, 1, 2].map((index) => (
           <button
             key={index}
@@ -78,11 +91,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="absolute bottom-0 h-1/2 w-full bg-[url('/rails512.png')] bg-repeat-x" />
+      <div className="absolute bottom-0 h-1/4 w-full bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x" />
 
       {/* Train */}
       <div
-        className="pointer-events-none absolute bottom-0 h-1/2 w-full"
+        className="pointer-events-none absolute bottom-0"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating
@@ -91,7 +104,7 @@ function Projects() {
         }}
       >
         <img
-          src="/train512.png"
+          src="/train.png"
           alt="Sokolo"
           draggable="false"
           className="w-[512px]"
