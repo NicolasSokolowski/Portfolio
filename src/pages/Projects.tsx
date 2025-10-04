@@ -29,7 +29,7 @@ function Projects() {
 
   // Déplacement du fond selon le projet courant
   useEffect(() => {
-    const positions = ["0%", "50%", "98%"];
+    const positions = ["2%", "50%", "98%"];
     setBgPosition(positions[currentProject] || "center");
   }, [currentProject]);
 
@@ -72,23 +72,29 @@ function Projects() {
 
   return (
     <div className="relative h-[92%] overflow-hidden">
+      <div className="absolute top-28 w-full ">
+        <img
+          src="/arrowsign.png"
+          alt="Sokolo"
+          draggable="false"
+          className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-12 w-28 rotate-180"}`}
+          onClick={() => moveTrain(currentProject - 1)}
+        />
+        <img
+          src="/arrowsign.png"
+          alt="Sokolo"
+          draggable="false"
+          className={`${currentProject === 2 ? "hidden " : "mr-12 w-28"} absolute right-0`}
+          onClick={() => moveTrain(currentProject + 1)}
+        />
+      </div>
       <div
         className="z-10 flex size-full items-center justify-center space-x-4 bg-[url('/fullcontainers.png')] 
                    bg-[length:300%] bg-repeat-x transition-all duration-1000 ease-in-out"
         style={{
           backgroundPosition: `${bgPosition} center`
         }}
-      >
-        {[0, 1, 2].map((index) => (
-          <button
-            key={index}
-            onClick={() => moveTrain(index)}
-            className="rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
-          >
-            Projet {index + 1}
-          </button>
-        ))}
-      </div>
+      ></div>
 
       {/* Rails */}
       <div className="absolute bottom-0 h-1/4 w-full bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x" />
