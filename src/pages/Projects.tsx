@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const trainWidth = 512;
-const transitionDuration = 1000;
+const transitionDuration = 2000;
 
 function Projects() {
   const [currentProject, setCurrentProject] = useState(0);
