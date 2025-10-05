@@ -1,3 +1,4 @@
+/* eslint-disable tailwindcss/classnames-order */
 import { useEffect, useState } from "react";
 
 const trainWidth = 512;
@@ -9,6 +10,7 @@ function Projects() {
   const [isAnimating, setIsAnimating] = useState(true);
   const [stationPositions, setStationPositions] = useState<number[]>([]);
   const [bgPosition, setBgPosition] = useState("center");
+  const [showProjectContent, setShowProjectContent] = useState(true);
 
   // Recalculer les positions des stations à chaque resize
   useEffect(() => {
@@ -48,9 +50,15 @@ function Projects() {
     const currentStation = stationPositions[currentProject];
     const nextStation = stationPositions[nextProject];
 
+    setShowProjectContent(false); // Masquer le contenu pendant le mouvement
+
     if (nextStation > currentStation) {
+      // Train avance normalement
       setIsAnimating(true);
       setTrainPosition(nextStation);
+
+      // Afficher le contenu après la fin de l'animation
+      setTimeout(() => setShowProjectContent(true), transitionDuration);
       setCurrentProject(nextProject);
     } else {
       // Sortie du train à droite
@@ -59,12 +67,14 @@ function Projects() {
 
       setTimeout(() => {
         setIsAnimating(false);
-        setTrainPosition(-trainWidth); // Reset du train à gauche
+        setTrainPosition(-trainWidth);
         setCurrentProject(nextProject);
 
         setTimeout(() => {
           setIsAnimating(true);
-          setTrainPosition(stationPositions[nextProject]); // Avance jusqu'au projet sélectionné
+          setTrainPosition(stationPositions[nextProject]);
+
+          setTimeout(() => setShowProjectContent(true), transitionDuration);
         }, 50);
       }, transitionDuration);
     }
@@ -89,12 +99,86 @@ function Projects() {
         />
       </div>
       <div
-        className="z-10 flex size-full items-center justify-center space-x-4 bg-[url('/fullcontainers.png')] 
-                   bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
+        className="z-10 flex size-full space-x-4 bg-[url('/fullcontainers.png')] bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
         style={{
           backgroundPosition: `${bgPosition} center`
         }}
-      ></div>
+      >
+        {showProjectContent && currentProject === 0 && (
+          <div className="flex w-full items-center justify-center">
+            <div className="mb-24 h-80 w-1/5 opacity-80 ">
+              <video
+                src="/snapcard.mov"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="size-full object-contain grayscale [mask-image:radial-gradient(circle_at_center,black_40%,transparent_100%)] [mask-position:center] [mask-repeat:no-repeat]"
+              />
+            </div>
+            <div className="mb-24 flex h-80 w-1/2 flex-col px-5 text-anthracite">
+              <h3 className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] text-center font-licorice text-8xl">
+                Snapcard
+              </h3>
+              <div className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] px-5 font-istok text-lg font-extrabold">
+                <p className="mt-5">
+                  Snapcard est un outil d'aide aux révisions de type flashcards.
+                  L'idée pour l'utilisateur, est de créer des decks de cartes,
+                  puis de renforcer sa mémoire en faisant des entraînements.
+                </p>
+                <p>
+                  Le système réajuste la difficulté et la prochaine occurrence
+                  des cartes suivant le ressenti de l'utilisateur et permet de
+                  séparer ce qui est assimilé de ce qui ne l'est pas.
+                </p>
+                <p className="mt-8">Stack technique :</p>
+                <p>
+                  TypeScript, Node.js, Express, React, Redux, PostgreSQL, Docker
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+        {showProjectContent && currentProject === 1 && (
+          <div className="flex w-full items-center justify-center">
+            <div className="mb-24 flex h-96 w-1/2 flex-col px-5 text-paper">
+              <h3 className="text-center font-licorice text-8xl h-28 opacity-80">
+                Portfolio
+              </h3>
+              <div className="px-5 font-istok text-lg font-extrabold opacity-90">
+                <p className="mt-5">
+                  Ce portfolio centralise mes projets et sert de carte de visite
+                  digitale. Réalisé avec React, TypeScript et Tailwind CSS, il
+                  propose une navigation fluide et des animations interactives.
+                  L’interface met en valeur ma créativité tout en offrant une
+                  expérience utilisateur moderne et immersive.
+                </p>
+                <p className="mt-8">Stack technique :</p>
+                <p>TypeScript, React, TailwindCSS</p>
+              </div>
+            </div>
+          </div>
+        )}
+        {showProjectContent && currentProject === 2 && (
+          <div className="flex w-full items-center justify-center">
+            <div className="items-center mb-20 flex h-64 w-1/2 flex-col px-5 text-anthracite">
+              <h3 className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.60)_80%,_transparent_100%)] text-center font-licorice text-8xl h-28 w-full">
+                Ce conteneur est vide...
+              </h3>
+              <div className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.60)_80%,_transparent_100%)] px-5 font-istok text-lg font-extrabold w-full">
+                <p className="mt-2">...et il est disponible !</p>
+                <p>
+                  Vous avez un projet et souhaitez un accompagnement sur la
+                  conception, le développement et le déploiement de votre site
+                  internet ?
+                </p>
+                <p>Je vous propose mes services !</p>
+                <p>Je suis également ouvert à toute autre mission.</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Rails */}
       <div className="absolute bottom-0 h-1/4 w-full bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x" />
