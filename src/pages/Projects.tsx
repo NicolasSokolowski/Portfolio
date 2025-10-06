@@ -1,5 +1,6 @@
 /* eslint-disable tailwindcss/classnames-order */
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 const trainWidth = 512;
 const transitionDuration = 2000;
@@ -116,10 +117,22 @@ function Projects() {
                 className="size-full object-contain grayscale [mask-image:radial-gradient(circle_at_center,black_40%,transparent_100%)] [mask-position:center] [mask-repeat:no-repeat]"
               />
             </div>
-            <div className="mb-24 flex h-80 w-1/2 flex-col px-5 text-anthracite">
+            <div className="relative mb-24 flex h-80 w-1/2 flex-col px-5 text-anthracite">
               <h3 className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] text-center font-licorice text-8xl">
                 Snapcard
               </h3>
+              <Link
+                to="https://playsnapcard.com"
+                target="_blank"
+                className="absolute right-12 top-2"
+              >
+                <img
+                  src="/external_link.png"
+                  alt="Sokolo"
+                  draggable="false"
+                  className="w-8 opacity-60"
+                />
+              </Link>
               <div className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] px-5 font-istok text-lg font-extrabold">
                 <p className="mt-5">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
@@ -172,8 +185,14 @@ function Projects() {
                   conception, le développement et le déploiement de votre site
                   internet ?
                 </p>
-                <p>Je vous propose mes services !</p>
-                <p>Je suis également ouvert à toute autre mission.</p>
+                <p>
+                  Je vous propose mes services afin de concrétiser votre projet
+                  dans les meilleures conditions.
+                </p>
+                <p>
+                  Je reste également disponible pour toute autre mission ou
+                  collaboration..
+                </p>
               </div>
             </div>
           </div>
