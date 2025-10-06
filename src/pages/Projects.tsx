@@ -100,14 +100,22 @@ function Projects() {
         />
       </div>
       <div
-        className="z-10 flex size-full space-x-4 bg-[url('/fullcontainers.png')] bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
+        className="items-center z-10 flex size-full space-x-4 bg-[url('/fullcontainers.png')] bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
         style={{
           backgroundPosition: `${bgPosition} center`
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="flex w-full items-center justify-center">
-            <div className="mb-24 h-80 w-1/5 opacity-80 ">
+          <div className="relative flex w-full h-80 items-center justify-center">
+            <div className="absolute right-20 -top-6">
+              <img
+                src="/sokologo.png"
+                alt="Sokolo"
+                draggable="false"
+                className="w-72 opacity-70 mix-blend-overlay"
+              />
+            </div>
+            <div className="mb-24 h-80 w-1/5 opacity-80">
               <video
                 src="/snapcard.mov"
                 autoPlay
@@ -153,7 +161,23 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 1 && (
-          <div className="flex w-full items-center justify-center">
+          <div className="relative flex w-full items-center justify-center">
+            <div className="absolute right-28 top-2">
+              <img
+                src="/sokologo.png"
+                alt="Sokolo"
+                draggable="false"
+                className="w-80 opacity-80 invert mix-blend-overlay"
+              />
+            </div>
+            <div className="absolute left-28 top-2">
+              <img
+                src="/sokologo.png"
+                alt="Sokolo"
+                draggable="false"
+                className="w-80 opacity-80 invert mix-blend-overlay"
+              />
+            </div>
             <div className="mb-24 flex h-96 w-1/2 flex-col px-5 text-paper">
               <h3 className="text-center font-licorice text-8xl h-28 opacity-80">
                 Portfolio
@@ -173,7 +197,23 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 2 && (
-          <div className="flex w-full items-center justify-center">
+          <div className="relative flex w-full items-center justify-center">
+            <div className="absolute left-28 -top-6">
+              <img
+                src="/sokologo.png"
+                alt="Sokolo"
+                draggable="false"
+                className="w-80 opacity-70 mix-blend-overlay"
+              />
+            </div>
+            <div className="absolute right-28 -top-6">
+              <img
+                src="/sokologo.png"
+                alt="Sokolo"
+                draggable="false"
+                className="w-80 opacity-70 mix-blend-overlay"
+              />
+            </div>
             <div className="items-center mb-20 flex h-64 w-1/2 flex-col px-5 text-anthracite">
               <h3 className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.60)_80%,_transparent_100%)] text-center font-licorice text-8xl h-28 w-full">
                 Ce conteneur est vide...
