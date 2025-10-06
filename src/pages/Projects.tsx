@@ -107,12 +107,12 @@ function Projects() {
       >
         {showProjectContent && currentProject === 0 && (
           <div className="relative flex w-full h-80 items-center justify-center">
-            <div className="absolute right-20 -top-6">
+            <div className="absolute right-20 -top-12">
               <img
                 src="/sokologo.png"
                 alt="Sokolo"
                 draggable="false"
-                className="w-72 opacity-70 mix-blend-overlay"
+                className="w-80 mix-blend-overlay"
               />
             </div>
             <div className="mb-24 h-80 w-1/5 opacity-80">
@@ -167,7 +167,7 @@ function Projects() {
                 src="/sokologo.png"
                 alt="Sokolo"
                 draggable="false"
-                className="w-80 opacity-80 invert mix-blend-overlay"
+                className="w-80 invert mix-blend-overlay"
               />
             </div>
             <div className="absolute left-28 top-2">
@@ -175,7 +175,7 @@ function Projects() {
                 src="/sokologo.png"
                 alt="Sokolo"
                 draggable="false"
-                className="w-80 opacity-80 invert mix-blend-overlay"
+                className="w-80 invert mix-blend-overlay"
               />
             </div>
             <div className="mb-24 flex h-96 w-1/2 flex-col px-5 text-paper">
@@ -203,7 +203,7 @@ function Projects() {
                 src="/sokologo.png"
                 alt="Sokolo"
                 draggable="false"
-                className="w-80 opacity-70 mix-blend-overlay"
+                className="w-80 mix-blend-overlay"
               />
             </div>
             <div className="absolute right-28 -top-6">
@@ -211,7 +211,7 @@ function Projects() {
                 src="/sokologo.png"
                 alt="Sokolo"
                 draggable="false"
-                className="w-80 opacity-70 mix-blend-overlay"
+                className="w-80 mix-blend-overlay"
               />
             </div>
             <div className="items-center mb-20 flex h-64 w-1/2 flex-col px-5 text-anthracite">
