@@ -3,6 +3,7 @@ import AppLayout from "./ui/AppLayout";
 import Home from "./pages/Home";
 import Aboutme from "./pages/Aboutme";
 import Projects from "./pages/Projects";
+import Services from "./pages/Services";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
       {
         path: "/projects",
         element: <Projects />
+      },
+      {
+        path: "/services",
+        element: <Services />
       }
     ]
   }
