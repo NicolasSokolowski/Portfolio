@@ -5,7 +5,7 @@ function NavBar() {
   const navigate = useNavigate();
 
   return (
-    <div className="fixed bottom-0 z-50 h-[8%] w-full">
+    <div className="fixed bottom-0 z-30 h-[8%] w-full">
       <nav className="size-full">
         <div className="mx-8 flex h-full items-center justify-between bg-paper bg-opacity-40 font-istok text-2xl font-extrabold text-anthracite">
           <button
@@ -32,7 +32,12 @@ function NavBar() {
           >
             SERVICES
           </button>
-          <li className="flex h-full items-center">CONTACT</li>
+          <button
+            className="flex h-full items-center"
+            onClick={() => navigate("/contact")}
+          >
+            CONTACT
+          </button>
         </div>
       </nav>
     </div>
