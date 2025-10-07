@@ -27,7 +27,7 @@ function Services() {
                 </p>
                 <p className="mt-5">
                   Votre projet est déjà avancé et vous utilisez des librairies
-                  spécifiques ? Je m'adapte à votre projet.
+                  spécifiques ? Je m'adapte pour satisfaire votre besoin.
                 </p>
                 <div className="text-lg">
                   <p className="mt-5">Stack :</p>

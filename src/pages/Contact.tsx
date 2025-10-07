@@ -108,14 +108,14 @@ function Contact() {
                     type="text"
                     onChange={handleChange}
                     className="mt-2 w-96 border-anthracite bg-transparent text-end text-3xl font-bold outline-none placeholder:text-anthracite/40"
-                    placeholder="dedicace@monmail.com"
+                    placeholder="votre.adresse.mail@example.com"
                     autoComplete="off"
                   />
                 </div>
               </form>
               <img
                 src="/handnote.png"
-                alt="Sokolo"
+                alt="Une main tenant une feuille de papier"
                 draggable="false"
                 className="pointer-events-none absolute -bottom-20 left-1/4 -rotate-12 opacity-90"
               />
