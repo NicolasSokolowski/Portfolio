@@ -68,7 +68,7 @@ function Contact() {
                 >
                   <img
                     src="/paperplane.png"
-                    alt="Origami paper plane icon"
+                    alt="Icon d'origami d'un avion en papier"
                     draggable="false"
                   />
                 </button>

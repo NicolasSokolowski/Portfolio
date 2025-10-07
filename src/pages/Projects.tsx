@@ -86,14 +86,14 @@ function Projects() {
       <div className="absolute top-28 w-full ">
         <img
           src="/arrowsign.png"
-          alt="Sokolo"
+          alt="Flèche directionnelle inversée"
           draggable="false"
           className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-12 w-28 rotate-180"}`}
           onClick={() => moveTrain(currentProject - 1)}
         />
         <img
           src="/arrowsign.png"
-          alt="Sokolo"
+          alt="Flèche directionnelle"
           draggable="false"
           className={`${currentProject === 2 ? "hidden " : "mr-12 w-28"} absolute right-0`}
           onClick={() => moveTrain(currentProject + 1)}
@@ -110,7 +110,7 @@ function Projects() {
             <div className="absolute right-20 -top-12">
               <img
                 src="/sokologo.png"
-                alt="Sokolo"
+                alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 mix-blend-overlay"
               />
@@ -136,7 +136,7 @@ function Projects() {
               >
                 <img
                   src="/external_link.png"
-                  alt="Sokolo"
+                  alt="Icon lien externe"
                   draggable="false"
                   className="w-8 opacity-60"
                 />
@@ -165,7 +165,7 @@ function Projects() {
             <div className="absolute right-28 top-2">
               <img
                 src="/sokologo.png"
-                alt="Sokolo"
+                alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 invert mix-blend-overlay"
               />
@@ -173,7 +173,7 @@ function Projects() {
             <div className="absolute left-28 top-2">
               <img
                 src="/sokologo.png"
-                alt="Sokolo"
+                alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 invert mix-blend-overlay"
               />
@@ -201,7 +201,7 @@ function Projects() {
             <div className="absolute left-28 -top-6">
               <img
                 src="/sokologo.png"
-                alt="Sokolo"
+                alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 mix-blend-overlay"
               />
@@ -209,7 +209,7 @@ function Projects() {
             <div className="absolute right-28 -top-6">
               <img
                 src="/sokologo.png"
-                alt="Sokolo"
+                alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 mix-blend-overlay"
               />
@@ -254,7 +254,7 @@ function Projects() {
       >
         <img
           src="/train.png"
-          alt="Sokolo"
+          alt="Image d'un train"
           draggable="false"
           className="w-[512px]"
         />

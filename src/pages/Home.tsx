@@ -32,7 +32,7 @@ function Home() {
               <img
                 src="/sokolo.png"
                 className="w-full"
-                alt="Sokolo"
+                alt="Dessin de Nicolas"
                 draggable="false"
               />
             )}

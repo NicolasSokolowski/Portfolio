@@ -62,12 +62,7 @@ function Services() {
             </div>
           </div>
           <div className="flex h-full w-1/2 items-center justify-center">
-            <img
-              src="/sokologo.png"
-              className=""
-              alt="Sokolo"
-              draggable="false"
-            />
+            <img src="/sokologo.png" alt="Sokolo Lab logo" draggable="false" />
           </div>
         </div>
       </div>

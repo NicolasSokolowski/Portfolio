@@ -11,7 +11,7 @@ function Aboutme() {
             <img
               src="/sokolo_coding.png"
               className=""
-              alt="Sokolo"
+              alt="Dessin de Nicolas devant son PC"
               draggable="false"
             />
           </div>
