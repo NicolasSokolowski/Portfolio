@@ -16,6 +16,7 @@ const errorInitialState = {
 function Contact() {
   const [contact, setContact] = useState(initialState);
   const [error, setError] = useState(errorInitialState);
+  const [sent, setSent] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -87,8 +88,11 @@ function Contact() {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY!
       );
 
-      // setSent(true);
       setContact(initialState);
+      setSent(true);
+      setTimeout(() => {
+        setSent(false);
+      }, 5000);
     } catch (error) {
       console.error("Erreur lors de l’envoi :", error);
     } finally {
@@ -162,7 +166,12 @@ function Contact() {
               </form>
               <div className="h-full w-1/4 font-istok text-xl font-bold text-red-700">
                 <div className="mt-12 h-10 w-full">{error.subject}</div>
-                <div className="mt-32 h-20">{error.message}</div>
+                <div className={`mt-32 h-20 ${sent ? "text-green-600" : ""}`}>
+                  {error.message}{" "}
+                  {sent
+                    ? "Votre lettre a correctement été envoyée. Une réponse vous sera apportée dans les plus brefs délais."
+                    : ""}
+                </div>
                 <div className="mt-32 h-20">{error.email}</div>
               </div>
               <img
