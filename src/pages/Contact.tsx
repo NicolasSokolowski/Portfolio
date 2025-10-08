@@ -29,8 +29,12 @@ function Contact() {
 
     const newErrors: typeof error = { ...errorInitialState };
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     for (const [key, value] of Object.entries(contact)) {
-      if (!value.trim()) {
+      const trimmedValue = value.trim();
+
+      if (!trimmedValue) {
         switch (key) {
           case "subject":
             newErrors.subject =
@@ -45,6 +49,11 @@ function Contact() {
               "Il ne me sera pas possible de te répondre si tu ne m'indiques pas comment te contacter...";
             break;
         }
+        continue;
+      }
+
+      if (key === "email" && !emailRegex.test(trimmedValue)) {
+        newErrors.email = "Ton adresse email semble invalide...";
       }
     }
 
