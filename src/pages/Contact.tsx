@@ -22,6 +22,10 @@ function Contact() {
   ) => {
     const { name, value } = e.target;
     setContact({ ...contact, [name]: value });
+
+    if (error[name as keyof typeof error]) {
+      setError((prev) => ({ ...prev, [name]: "" }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
