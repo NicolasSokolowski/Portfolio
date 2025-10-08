@@ -22,11 +22,16 @@ function Contact() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setContact({ ...contact, [name]: value });
 
-    if (error[name as keyof typeof error]) {
-      setError((prev) => ({ ...prev, [name]: "" }));
-    }
+    setContact((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
+    setError((prev) => ({
+      ...prev,
+      [name]: ""
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -93,8 +98,13 @@ function Contact() {
       setTimeout(() => {
         setSent(false);
       }, 5000);
-    } catch (error) {
-      console.error("Erreur lors de l’envoi :", error);
+    } catch (err) {
+      console.error("Erreur lors de l’envoi :", err);
+      setError({
+        ...error,
+        message:
+          "Échec lors de l'envoi du message. Veuillez réessayer plus tard..."
+      });
     } finally {
       // setLoading(false);
     }
