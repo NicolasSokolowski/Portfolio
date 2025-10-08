@@ -7,8 +7,15 @@ const initialState = {
   message: ""
 };
 
+const errorInitialState = {
+  subject: "",
+  email: "",
+  message: ""
+};
+
 function Contact() {
   const [contact, setContact] = useState(initialState);
+  const [error, setError] = useState(errorInitialState);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -20,7 +27,32 @@ function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (contact.email || contact.subject || contact.message) return;
+    const newErrors: typeof error = { ...errorInitialState };
+
+    for (const [key, value] of Object.entries(contact)) {
+      if (!value.trim()) {
+        switch (key) {
+          case "subject":
+            newErrors.subject =
+              "Il semble qu'il manque un sujet à ta lettre...";
+            break;
+          case "message":
+            newErrors.message =
+              "Je ne te serais pas d'une grande aide si tu n'as rien à me dire...";
+            break;
+          case "email":
+            newErrors.email =
+              "Il ne me sera pas possible de te répondre si tu ne m'indiques pas comment te contacter...";
+            break;
+        }
+      }
+    }
+
+    setError(newErrors);
+
+    const hasError = Object.values(newErrors).some((msg) => msg !== "");
+    if (hasError) return;
+
     // setLoading(true);
 
     try {
@@ -54,10 +86,10 @@ function Contact() {
   return (
     <div className="z-30 h-[92%] overflow-hidden">
       <div className="z-10 flex h-full flex-col justify-center">
-        <div className="ml-20 flex h-1/2 w-full items-center justify-start">
-          <div className="w-1/2">
-            <div className="flex size-full gap-48 text-anthracite">
-              <h2 className="absolute text-start font-licorice text-9xl">
+        <div className="mx-auto flex h-1/2 w-full ">
+          <div className="flex w-full justify-between">
+            <div className="mx-20 flex size-full items-center justify-between text-anthracite">
+              <h2 className="text-start font-licorice text-9xl">
                 Contactez-moi
               </h2>
               <form
@@ -115,6 +147,11 @@ function Contact() {
                   />
                 </div>
               </form>
+              <div className="h-full w-1/4 font-istok text-xl font-bold text-red-700">
+                <div className="mt-12 h-10 w-full">{error.subject}</div>
+                <div className="mt-32 h-20">{error.message}</div>
+                <div className="mt-32 h-20">{error.email}</div>
+              </div>
               <img
                 src="/handnote.png"
                 alt="Une main tenant une feuille de papier"
