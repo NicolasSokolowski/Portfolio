@@ -19,6 +19,8 @@ function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (contact.email || contact.subject || contact.message) return;
     // setLoading(true);
 
     try {
