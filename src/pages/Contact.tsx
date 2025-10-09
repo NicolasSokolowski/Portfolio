@@ -16,6 +16,7 @@ const errorInitialState = {
 function Contact() {
   const [contact, setContact] = useState(initialState);
   const [error, setError] = useState(errorInitialState);
+  const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
   const handleChange = (
@@ -72,7 +73,7 @@ function Contact() {
     const hasError = Object.values(newErrors).some((msg) => msg !== "");
     if (hasError) return;
 
-    // setLoading(true);
+    setLoading(true);
 
     try {
       await emailjs.send(
@@ -106,7 +107,7 @@ function Contact() {
           "Échec lors de l'envoi du message. Veuillez réessayer plus tard..."
       });
     } finally {
-      // setLoading(false);
+      setLoading(false);
     }
   };
 
@@ -125,13 +126,24 @@ function Contact() {
               >
                 <button
                   type="submit"
+                  disabled={loading}
                   className="absolute right-0 z-50 w-12 outline-none"
                 >
-                  <img
-                    src="/paperplane.png"
-                    alt="Icon d'origami d'un avion en papier"
-                    draggable="false"
-                  />
+                  {loading ? (
+                    <img
+                      src="/envelope.png"
+                      alt="Chargement..."
+                      className="w-10 animate-pulse"
+                      style={{ animationDuration: "1.5s" }}
+                      draggable="false"
+                    />
+                  ) : (
+                    <img
+                      src="/paperplane.png"
+                      alt="Icon d'origami d'un avion en papier"
+                      draggable="false"
+                    />
+                  )}
                 </button>
                 <div className="relative flex flex-col text-3xl">
                   <h3 className="text-3xl">Cher Nicolas,</h3>
@@ -156,9 +168,9 @@ function Contact() {
                     name="message"
                     value={contact.message}
                     onChange={handleChange}
-                    className="w-96 resize-none border-anthracite bg-transparent text-3xl font-bold outline-none placeholder:text-anthracite/40"
+                    className="scrollbar-hide w-96 resize-none border-anthracite bg-transparent text-3xl font-bold outline-none placeholder:text-anthracite/40"
                     rows={7}
-                    placeholder="________________________________________________________________________________________________________________________________________________________________________"
+                    placeholder="___________________________________________________________________________________________________________________________________________________"
                     autoComplete="off"
                   />
                   <p className="mt-5 text-end">Signature</p>
