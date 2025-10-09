@@ -133,7 +133,7 @@ function Contact() {
                     <img
                       src="/envelope.png"
                       alt="Chargement..."
-                      className="w-10 animate-pulse"
+                      className="w-10 animate-pulse outline-none"
                       style={{ animationDuration: "1.5s" }}
                       draggable="false"
                     />
@@ -141,6 +141,7 @@ function Contact() {
                     <img
                       src="/paperplane.png"
                       alt="Icon d'origami d'un avion en papier"
+                      className="outline-none"
                       draggable="false"
                     />
                   )}
