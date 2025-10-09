@@ -158,7 +158,7 @@ function Contact() {
                       value={contact.subject}
                       type="text"
                       onChange={handleChange}
-                      className="w-96 border-anthracite bg-transparent text-3xl font-bold outline-none placeholder:text-anthracite/40"
+                      className={`w-96 border-anthracite bg-transparent text-3xl font-bold outline-none ${error.subject ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
                       placeholder="______________________"
                       autoComplete="off"
                     />
@@ -169,7 +169,7 @@ function Contact() {
                     name="message"
                     value={contact.message}
                     onChange={handleChange}
-                    className="scrollbar-hide w-96 resize-none border-anthracite bg-transparent text-3xl font-bold outline-none placeholder:text-anthracite/40"
+                    className={`scrollbar-hide w-96 resize-none border-anthracite bg-transparent text-3xl font-bold outline-none ${error.message ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
                     rows={7}
                     placeholder="___________________________________________________________________________________________________________________________________________________"
                     autoComplete="off"
@@ -181,22 +181,26 @@ function Contact() {
                     value={contact.email}
                     type="text"
                     onChange={handleChange}
-                    className="mt-2 w-96 border-anthracite bg-transparent text-end text-3xl font-bold outline-none placeholder:text-anthracite/40"
+                    className={`mt-2 w-96 border-anthracite bg-transparent text-end text-3xl font-bold outline-none ${error.email ? "text-red-700/70 placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
                     placeholder="votre.adresse.mail@example.com"
                     autoComplete="off"
                   />
                 </div>
-              </form>
-              <div className="h-full w-1/4 font-istok text-xl font-bold text-red-700">
-                <div className="mt-12 h-10 w-full">{error.subject}</div>
-                <div className={`mt-32 h-20 ${sent ? "text-green-600" : ""}`}>
-                  {error.message}{" "}
+                <div className="absolute left-full top-24 ml-10 w-80 text-2xl text-red-700">
+                  {error.subject}
+                </div>
+                <div
+                  className={`absolute bottom-1/3 left-full ml-10 w-80 text-2xl ${sent ? "text-3xl text-green-600" : "text-red-700"}`}
+                >
+                  {error.message}
                   {sent
                     ? "Votre lettre a correctement été envoyée. Une réponse vous sera apportée dans les plus brefs délais."
                     : ""}
                 </div>
-                <div className="mt-32 h-20">{error.email}</div>
-              </div>
+                <div className="absolute bottom-0 left-full ml-10 w-80 text-2xl text-red-700">
+                  {error.email}
+                </div>
+              </form>
               <img
                 src="/handnote.png"
                 alt="Une main tenant une feuille de papier"
