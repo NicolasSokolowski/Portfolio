@@ -1,5 +1,5 @@
 import emailjs from "@emailjs/browser";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const initialState = {
   subject: "",
@@ -18,6 +18,24 @@ function Contact() {
   const [error, setError] = useState(errorInitialState);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [rows, setRows] = useState(7);
+
+  useEffect(() => {
+    const updateRows = () => {
+      const width = window.innerWidth;
+      let calculatedRows = 6;
+
+      if (width > 768) {
+        calculatedRows = 7;
+      }
+
+      setRows(calculatedRows);
+    };
+
+    updateRows();
+    window.addEventListener("resize", updateRows);
+    return () => window.removeEventListener("resize", updateRows);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -114,26 +132,26 @@ function Contact() {
   return (
     <div className="z-30 h-[92%] overflow-hidden">
       <div className="z-10 flex h-full flex-col justify-center">
-        <div className="mx-auto flex h-1/2 w-full ">
-          <div className="flex w-full justify-between">
-            <div className="mx-20 flex size-full items-center justify-between text-anthracite">
-              <h2 className="text-start font-licorice text-9xl">
+        <div className="mx-auto flex h-1/2 w-full">
+          <div className="flex size-full justify-start">
+            <div className="mx-20 flex size-full text-anthracite lg:items-center lg:justify-between">
+              <h2 className="absolute bottom-[40rem] left-1/3 rotate-[24deg] font-licorice text-5xl xs:-translate-x-20 xs:rotate-[-14deg] sm:bottom-[40rem] sm:text-6xl md:bottom-[44rem] md:left-1/4 lg:left-10 lg:top-1/2 lg:block lg:translate-x-0 lg:-rotate-0 lg:text-7xl xl:left-20 xl:text-8xl 2xl:text-9xl ">
                 Contactez-moi
               </h2>
               <form
-                className="absolute bottom-[17rem] left-1/4 z-30 flex w-96 translate-x-[20.5rem] rotate-[-16deg] flex-col font-licorice text-anthracite"
+                className="absolute bottom-[12.5rem] left-[-17rem] z-30 flex translate-x-72 rotate-[25deg] flex-col font-licorice text-anthracite xs:-left-56 xs:bottom-[11.5rem] xs:rotate-[-16deg] sm:-left-48 sm:w-72 sm:translate-x-[20.5rem] md:-left-28 md:bottom-[13.5rem] md:w-80 lg:bottom-[17rem] lg:left-28 lg:w-96 xl:left-1/4"
                 onSubmit={handleSubmit}
               >
                 <button
                   type="submit"
                   disabled={loading}
-                  className="absolute right-0 z-50 w-12 outline-none"
+                  className="absolute right-0 z-50 w-8 outline-none lg:w-10"
                 >
                   {loading ? (
                     <img
                       src="/envelope.png"
                       alt="Chargement..."
-                      className="w-10 animate-pulse outline-none"
+                      className="w-8 animate-pulse outline-none lg:w-10"
                       style={{ animationDuration: "1.5s" }}
                       draggable="false"
                     />
@@ -141,13 +159,13 @@ function Contact() {
                     <img
                       src="/paperplane.png"
                       alt="Icon d'origami d'un avion en papier"
-                      className="outline-none"
+                      className="w-8 outline-none lg:w-10"
                       draggable="false"
                     />
                   )}
                 </button>
-                <div className="relative flex flex-col text-3xl">
-                  <h3 className="text-3xl">Cher Nicolas,</h3>
+                <div className="relative flex flex-col text-xl md:text-2xl lg:text-3xl">
+                  <h3>Cher Nicolas,</h3>
                   <p className="mt-5 flex flex-wrap items-center">
                     je t'écris ces mots concernant
                   </p>
@@ -158,7 +176,7 @@ function Contact() {
                       value={contact.subject}
                       type="text"
                       onChange={handleChange}
-                      className={`w-96 border-anthracite bg-transparent text-3xl font-bold outline-none ${error.subject ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
+                      className={`w-72 border-anthracite bg-transparent text-xl font-bold outline-none md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.subject ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
                       placeholder="______________________"
                       autoComplete="off"
                     />
@@ -169,11 +187,11 @@ function Contact() {
                     name="message"
                     value={contact.message}
                     onChange={handleChange}
-                    className={`scrollbar-hide w-96 resize-none border-anthracite bg-transparent text-3xl font-bold outline-none ${error.message ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
-                    rows={7}
-                    placeholder="___________________________________________________________________________________________________________________________________________________"
+                    className={`scrollbar-hide resize-none border-anthracite bg-transparent text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.message ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
+                    rows={rows}
+                    placeholder={"_".repeat(154)}
                     autoComplete="off"
-                  />
+                  />{" "}
                   <p className="mt-5 text-end">Signature</p>
                   <input
                     id="email"
@@ -181,23 +199,23 @@ function Contact() {
                     value={contact.email}
                     type="text"
                     onChange={handleChange}
-                    className={`mt-2 w-96 border-anthracite bg-transparent text-end text-3xl font-bold outline-none ${error.email ? "text-red-700/70 placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
+                    className={`mt-2 border-anthracite bg-transparent text-end text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.email ? "text-red-700/70 placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
                     placeholder="votre.adresse.mail@example.com"
                     autoComplete="off"
                   />
                 </div>
-                <div className="absolute left-full top-24 ml-10 w-80 text-2xl text-red-700">
+                <div className="absolute -top-12 ml-7 w-64 text-xl text-red-700 xs:left-full xs:top-16 xs:w-32 sm:ml-10 md:top-24 lg:w-64 lg:text-2xl">
                   {error.subject}
                 </div>
                 <div
-                  className={`absolute bottom-1/3 left-full ml-10 w-80 text-2xl ${sent ? "text-3xl text-green-600" : "text-red-700"}`}
+                  className={`absolute bottom-24 left-full ml-7 w-32 text-xl xs:bottom-32 sm:bottom-28 sm:ml-10 md:bottom-1/3 lg:w-64 lg:text-2xl ${sent ? "text-2xl text-green-600 lg:text-3xl" : "text-red-700"}`}
                 >
                   {error.message}
                   {sent
                     ? "Votre lettre a correctement été envoyée. Une réponse vous sera apportée dans les plus brefs délais."
                     : ""}
                 </div>
-                <div className="absolute bottom-0 left-full ml-10 w-80 text-2xl text-red-700">
+                <div className="absolute -bottom-12 left-full ml-7 w-32 text-xl text-red-700 xs:bottom-0 sm:-bottom-10 sm:ml-10 lg:bottom-0 lg:w-64 lg:text-2xl">
                   {error.email}
                 </div>
               </form>
@@ -205,7 +223,7 @@ function Contact() {
                 src="/handnote.png"
                 alt="Une main tenant une feuille de papier"
                 draggable="false"
-                className="pointer-events-none absolute -bottom-20 left-1/4 -rotate-12 opacity-90"
+                className="pointer-events-none absolute -bottom-10 -left-72 size-[768px] max-h-none max-w-none rotate-[28deg] opacity-90 xs:-bottom-20 xs:-left-36 xs:-rotate-12 sm:-left-28 md:-left-20 md:size-[896px] lg:left-28 lg:size-[1024px] xl:left-1/4"
               />
             </div>
           </div>
