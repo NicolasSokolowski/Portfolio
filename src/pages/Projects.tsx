@@ -12,12 +12,42 @@ function Projects() {
   const [stationPositions, setStationPositions] = useState<number[]>([]);
   const [bgPosition, setBgPosition] = useState("center");
   const [showProjectContent, setShowProjectContent] = useState(true);
+  const [train, setTrain] = useState("");
+
+  useEffect(() => {
+    const selectTrain = () => {
+      const width = window.innerWidth;
+
+      if (width < 768) {
+        setTrain("/minitrain.png");
+      } else {
+        setTrain("/train.png");
+      }
+    };
+
+    selectTrain();
+  }, []);
 
   // Recalculer les positions des stations à chaque resize
   useEffect(() => {
     const computePositions = () => {
       const width = window.innerWidth;
-      return [0, width * 0.5 - trainWidth / 2, width * 0.8 - trainWidth / 2];
+
+      if (width < 768) {
+        const offsetMiniTrain = -trainWidth * 0.75;
+        return [
+          offsetMiniTrain,
+          width * 0.25 - trainWidth / 2,
+          width * 0.75 - trainWidth / 2
+        ];
+      } else {
+        const offset = -trainWidth * 0.25;
+        return [
+          offset,
+          width * 0.5 - trainWidth / 2,
+          width * 0.75 - trainWidth / 2
+        ];
+      }
     };
 
     const updatePositions = () => {
@@ -25,7 +55,18 @@ function Projects() {
       setStationPositions(positions);
     };
 
+    const selectTrain = () => {
+      const width = window.innerWidth;
+
+      if (width < 768) {
+        setTrain("/minitrain.png");
+      } else {
+        setTrain("/train.png");
+      }
+    };
+
     updatePositions(); // initial
+    window.addEventListener("resize", selectTrain);
     window.addEventListener("resize", updatePositions);
     return () => window.removeEventListener("resize", updatePositions);
   }, []);
@@ -114,7 +155,7 @@ function Projects() {
                 loop
                 muted
                 playsInline
-                className="md:object-contain grayscale rounded-2xl w-36 md:w-full"
+                className="md:object-contain grayscale rounded-2xl w-36 sm:w-80"
               />
               <h3 className="text-paper font-licorice text-5xl xs:text-8xl sm:text-9xl md:hidden w-full text-center">
                 Snapcard
@@ -248,7 +289,7 @@ function Projects() {
         }}
       >
         <img
-          src="/train.png"
+          src={train}
           alt="Image d'un train"
           draggable="false"
           className="w-[512px] max-h-none max-w-none"
