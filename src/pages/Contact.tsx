@@ -135,11 +135,11 @@ function Contact() {
         <div className="mx-auto flex h-1/2 w-full">
           <div className="flex size-full justify-start">
             <div className="mx-20 flex size-full text-anthracite lg:items-center lg:justify-between">
-              <h2 className="absolute bottom-[40rem] left-1/3 rotate-[24deg] font-licorice text-5xl xs:-translate-x-20 xs:rotate-[-14deg] sm:bottom-[40rem] sm:text-6xl md:bottom-[44rem] md:left-1/4 lg:left-10 lg:top-1/2 lg:block lg:translate-x-0 lg:-rotate-0 lg:text-7xl xl:left-20 xl:text-8xl 2xl:text-9xl ">
+              <h2 className="absolute bottom-[36rem] left-1/3 translate-x-20 rotate-[24deg] font-licorice text-4xl xs:-translate-x-20 xs:rotate-[-14deg] sm:bottom-[40rem] sm:text-6xl md:bottom-[44rem] md:left-1/4 lg:left-10 lg:top-1/2 lg:block lg:translate-x-0 lg:-rotate-0 lg:text-7xl xl:left-20 xl:text-8xl 2xl:text-9xl ">
                 Contactez-moi
               </h2>
               <form
-                className="absolute bottom-[12.5rem] left-[-17rem] z-30 flex translate-x-72 rotate-[25deg] flex-col font-licorice text-anthracite xs:-left-56 xs:bottom-[11.5rem] xs:rotate-[-16deg] sm:-left-48 sm:w-72 sm:translate-x-[20.5rem] md:-left-28 md:bottom-[13.5rem] md:w-80 lg:bottom-[17rem] lg:left-28 lg:w-96 xl:left-1/4"
+                className="absolute bottom-40 left-[-17rem] z-30 flex translate-x-72 rotate-[25deg] flex-col font-licorice text-anthracite xs:-left-56 xs:bottom-[11.5rem] xs:rotate-[-16deg] sm:-left-48 sm:w-72 sm:translate-x-[20.5rem] md:-left-28 md:bottom-[13.5rem] md:w-80 lg:bottom-[17rem] lg:left-28 lg:w-96 xl:left-1/4"
                 onSubmit={handleSubmit}
               >
                 <button
@@ -176,8 +176,8 @@ function Contact() {
                       value={contact.subject}
                       type="text"
                       onChange={handleChange}
-                      className={`w-72 border-anthracite bg-transparent text-xl font-bold outline-none md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.subject ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
-                      placeholder="______________________"
+                      className={`w-72 border-anthracite bg-transparent text-xl font-bold outline-none md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.subject ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
+                      placeholder="_______________________"
                       autoComplete="off"
                     />
                   </p>
@@ -187,7 +187,7 @@ function Contact() {
                     name="message"
                     value={contact.message}
                     onChange={handleChange}
-                    className={`scrollbar-hide resize-none border-anthracite bg-transparent text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.message ? "placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
+                    className={`scrollbar-hide resize-none border-anthracite bg-transparent text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.message ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
                     rows={rows}
                     placeholder={"_".repeat(154)}
                     autoComplete="off"
@@ -199,23 +199,23 @@ function Contact() {
                     value={contact.email}
                     type="text"
                     onChange={handleChange}
-                    className={`mt-2 border-anthracite bg-transparent text-end text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.email ? "text-red-700/70 placeholder:text-red-700/70" : "placeholder:text-anthracite/40"}`}
+                    className={`mt-2 border-anthracite bg-transparent text-end text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.email ? "text-red-700/70 placeholder:text-red-700/60" : "placeholder:text-anthracite/40"}`}
                     placeholder="votre.adresse.mail@example.com"
                     autoComplete="off"
                   />
                 </div>
-                <div className="absolute -top-12 ml-7 w-64 text-xl text-red-700 xs:left-full xs:top-16 xs:w-32 sm:ml-10 md:top-24 lg:w-64 lg:text-2xl">
+                <div className="absolute -top-10 ml-7 w-64 text-sm text-red-700 xs:left-full xs:top-16 xs:w-32 sm:ml-10 md:top-24 lg:w-64 lg:text-2xl">
                   {error.subject}
                 </div>
                 <div
-                  className={`absolute bottom-24 left-full ml-7 w-32 text-xl xs:bottom-32 sm:bottom-28 sm:ml-10 md:bottom-1/3 lg:w-64 lg:text-2xl ${sent ? "text-2xl text-green-600 lg:text-3xl" : "text-red-700"}`}
+                  className={`absolute bottom-24 left-full ml-7 w-24 text-sm xs:bottom-32 sm:bottom-28 sm:ml-10 md:bottom-1/3 lg:w-64 lg:text-2xl ${sent ? "text-2xl text-green-600 lg:text-3xl" : "text-red-700"}`}
                 >
                   {error.message}
                   {sent
                     ? "Votre lettre a correctement été envoyée. Une réponse vous sera apportée dans les plus brefs délais."
                     : ""}
                 </div>
-                <div className="absolute -bottom-12 left-full ml-7 w-32 text-xl text-red-700 xs:bottom-0 sm:-bottom-10 sm:ml-10 lg:bottom-0 lg:w-64 lg:text-2xl">
+                <div className="absolute -bottom-6 left-full ml-7 w-24 text-sm text-red-700 xs:bottom-0 sm:-bottom-10 sm:ml-10 lg:bottom-0 lg:w-64 lg:text-2xl">
                   {error.email}
                 </div>
               </form>
@@ -223,7 +223,7 @@ function Contact() {
                 src="/handnote.png"
                 alt="Une main tenant une feuille de papier"
                 draggable="false"
-                className="pointer-events-none absolute -bottom-10 -left-72 size-[768px] max-h-none max-w-none rotate-[28deg] opacity-90 xs:-bottom-20 xs:-left-36 xs:-rotate-12 sm:-left-28 md:-left-20 md:size-[896px] lg:left-28 lg:size-[1024px] xl:left-1/4"
+                className="pointer-events-none absolute -bottom-20 -left-72 size-[768px] max-h-none max-w-none rotate-[28deg] opacity-90 xs:-bottom-20 xs:-left-36 xs:-rotate-12 sm:-left-28 md:-left-20 md:size-[896px] lg:left-28 lg:size-[1024px] xl:left-1/4"
               />
             </div>
           </div>
