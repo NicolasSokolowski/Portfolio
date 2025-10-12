@@ -83,7 +83,7 @@ function Projects() {
 
   return (
     <div className="relative h-[92%] overflow-hidden">
-      <div className="absolute top-28 w-full ">
+      <div className="absolute top-[4.5rem] w-full">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
@@ -106,43 +106,35 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex w-full h-80 items-center justify-center">
-            <div className="absolute right-20 -top-12">
-              <img
-                src="/sokologo.png"
-                alt="Sokolo Lab logo"
-                draggable="false"
-                className="w-80 mix-blend-overlay"
-              />
-            </div>
-            <div className="mb-24 h-80 w-1/5 opacity-80">
+          <div className="relative flex md:flex-row flex-col w-full h-2/3 items-center justify-center bg-anthracite opacity-80 md:gap-12 px-5 py-4">
+            <div className="absolute md:relative md:top-0 md:left-0 left-5 top-5 md:translate-x-0 sm:flex items-center justify-center md:h-3/4 xs:w-[11.5rem] md:w-80 w-[11.5rem] grayscale rounded-2xl bg-paper overflow-hidden">
               <video
                 src="/snapcard.mov"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="size-full object-contain grayscale [mask-image:radial-gradient(circle_at_center,black_40%,transparent_100%)] [mask-position:center] [mask-repeat:no-repeat]"
+                className="md:object-contain grayscale"
               />
             </div>
-            <div className="relative mb-24 flex h-80 w-1/2 flex-col px-5 text-anthracite">
-              <h3 className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] text-center font-licorice text-8xl">
+            <div className="flex justify-center w-full md:h-3/4 md:w-1/2 flex-col xl:pt-20 md:pt-14 px-5 translate-y-32 md:translate-y-0 bg-paper text-anthracite grayscale rounded-2xl">
+              <h3 className="absolute md:top-5 md:left-1/2 -top-3/4 md:-translate-x-1/2 -translate-y-2/4 md:-translate-y-0 xs:right-1/4 xs:translate-x-1/3 translate-x-2/3 right-1/3 md:right-0 text-center font-licorice xl:text-8xl lg:text-7xl md:text-6xl sm:text-9xl xs:text-8xl text-6xl text-paper md:text-anthracite">
                 Snapcard
               </h3>
               <Link
                 to="https://playsnapcard.com"
                 target="_blank"
-                className="absolute right-12 top-2"
+                className="absolute lg:right-7 lg:top-6 md:top-5 right-5 -top-12 invert md:invert-0"
               >
                 <img
                   src="/external_link.png"
                   alt="Icon lien externe"
                   draggable="false"
-                  className="w-8 opacity-60"
+                  className="xl:w-8 lg:w-7 md:w-6 w-8"
                 />
               </Link>
-              <div className="bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.4)_80%,_transparent_100%)] px-5 font-istok text-lg font-extrabold">
-                <p className="mt-5">
+              <div className="md:px-5 py-2 font-istok xl:text-xl xs:text-lg md:text-base lg:text-lg text-xs font-extrabold">
+                <p className="md:mt-5 mt-2">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
                   puis de renforcer sa mémoire en faisant des entraînements.
@@ -152,7 +144,7 @@ function Projects() {
                   des cartes suivant le ressenti de l'utilisateur et permet de
                   séparer ce qui est assimilé de ce qui ne l'est pas.
                 </p>
-                <p className="mt-8">Stack technique :</p>
+                <p className="md:mt-8 mt-5">Stack technique :</p>
                 <p>
                   TypeScript, Node.js, Express, React, Redux, PostgreSQL, Docker
                 </p>
