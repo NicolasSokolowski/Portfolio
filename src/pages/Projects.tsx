@@ -72,7 +72,7 @@ function Projects() {
 
   // Déplacement du fond selon le projet courant
   useEffect(() => {
-    const positions = ["3%", "50%", "95%"];
+    const positions = ["95%", "50%", "3%"];
     setBgPosition(positions[currentProject] || "center");
   }, [currentProject]);
 
@@ -128,15 +128,15 @@ function Projects() {
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
           draggable="false"
-          className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12 lg:w-28"}`}
-          onClick={() => moveTrain(currentProject - 1)}
+          className={`${currentProject === 2 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12 lg:w-28"}`}
+          onClick={() => moveTrain(currentProject + 1)}
         />
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle"
           draggable="false"
-          className={`${currentProject === 2 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12 lg:w-28"} absolute right-0`}
-          onClick={() => moveTrain(currentProject + 1)}
+          className={`${currentProject === 0 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12 lg:w-28"} absolute right-0`}
+          onClick={() => moveTrain(currentProject - 1)}
         />
       </div>
       <div
@@ -146,22 +146,24 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-3 bg-anthracite px-5 py-4 opacity-80 md:flex-row md:gap-12">
-            <div className="flex h-3/4 w-full items-center justify-between gap-5 rounded-2xl grayscale xs:gap-10 sm:gap-12 md:w-80 md:bg-paper">
+          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-3 bg-anthracite/50 px-5 py-4 md:flex-row md:gap-12">
+            <div className="flex h-3/4 w-full items-center justify-between gap-5 xs:gap-10 sm:gap-12 md:w-80 md:rounded-2xl ">
               <video
                 src="/snapcard.mov"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="w-36 rounded-2xl grayscale sm:w-80 md:object-contain"
+                className="w-36 rounded-2xl opacity-70 grayscale [mask-image:radial-gradient(circle_at_center,white_40%,transparent_80%)] [mask-position:center]
+             [mask-repeat:no-repeat]
+             [mask-size:100%_100%] xs:w-40 sm:w-48 md:w-80"
               />
               <h3 className="w-full text-center font-licorice text-5xl text-paper xs:text-8xl sm:text-9xl md:hidden">
                 Snapcard
               </h3>
             </div>
-            <div className="relative flex h-3/4 w-full flex-col rounded-2xl bg-paper px-5 text-anthracite grayscale md:w-1/2 md:translate-y-0 md:pt-8 xl:pt-10">
-              <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl md:text-anthracite lg:text-7xl xl:text-8xl">
+            <div className="relative flex h-3/4 w-full flex-col rounded-xl  px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:rounded-2xl md:pt-8 xl:pt-10">
+              <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
                 Snapcard
               </h3>
               <Link
@@ -176,7 +178,7 @@ function Projects() {
                   className="w-5 md:w-6 lg:w-7 xl:w-8"
                 />
               </Link>
-              <div className="overflow-hidden overflow-y-auto py-2 font-istok text-xs font-extrabold xs:text-lg md:px-5 md:text-base lg:text-lg xl:text-xl">
+              <div className="overflow-hidden overflow-y-auto py-2 text-center font-istok text-xs font-extrabold xs:text-lg md:px-5 md:text-base lg:text-lg xl:text-xl">
                 <p className="mt-2 md:mt-5">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
@@ -196,7 +198,7 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 1 && (
-          <div className="pointer-events-none relative flex w-full items-center justify-center">
+          <div className="pointer-events-none relative flex h-2/3 w-full items-center justify-center bg-anthracite/50">
             {/* <div className="absolute right-28 top-2">
               <img
                 src="/sokologo.png"
@@ -213,11 +215,11 @@ function Projects() {
                 className="w-80 invert mix-blend-overlay"
               />
             </div> */}
-            <div className="mb-24 flex h-96 w-1/2 flex-col px-5 text-paper">
-              <h3 className="h-28 text-center font-licorice text-8xl opacity-80">
+            <div className="flex size-2/3 flex-col px-5 text-paper">
+              <h3 className="text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
                 Portfolio
               </h3>
-              <div className="px-5 font-istok text-lg font-extrabold opacity-90">
+              <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg">
                 <p className="mt-5">
                   Ce portfolio centralise mes projets et sert de carte de visite
                   digitale. Réalisé avec React, TypeScript et Tailwind CSS, il
