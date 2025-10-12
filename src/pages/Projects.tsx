@@ -198,28 +198,12 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 1 && (
-          <div className="pointer-events-none relative flex h-2/3 w-full items-center justify-center bg-anthracite/50">
-            {/* <div className="absolute right-28 top-2">
-              <img
-                src="/sokologo.png"
-                alt="Sokolo Lab logo"
-                draggable="false"
-                className="w-80 invert mix-blend-overlay"
-              />
-            </div> */}
-            {/* <div className="absolute left-28 top-2">
-              <img
-                src="/sokologo.png"
-                alt="Sokolo Lab logo"
-                draggable="false"
-                className="w-80 invert mix-blend-overlay"
-              />
-            </div> */}
+          <div className="pointer-events-none relative flex h-2/3 w-full items-start justify-center bg-anthracite/50">
             <div className="flex size-2/3 flex-col px-5 text-paper">
-              <h3 className="text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
+              <h3 className="mt-10 pb-5 text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
                 Portfolio
               </h3>
-              <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg">
+              <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg lg:text-xl xl:text-2xl">
                 <p className="mt-5">
                   Ce portfolio centralise mes projets et sert de carte de visite
                   digitale. Réalisé avec React, TypeScript et Tailwind CSS, il
@@ -234,29 +218,13 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 2 && (
-          <div className="relative flex w-full items-center justify-center">
-            <div className="absolute -top-6 left-28">
-              <img
-                src="/sokologo.png"
-                alt="Sokolo Lab logo"
-                draggable="false"
-                className="w-80 mix-blend-overlay"
-              />
-            </div>
-            <div className="absolute -top-6 right-28">
-              <img
-                src="/sokologo.png"
-                alt="Sokolo Lab logo"
-                draggable="false"
-                className="w-80 mix-blend-overlay"
-              />
-            </div>
-            <div className="mb-20 flex h-64 w-1/2 flex-col items-center px-5 text-anthracite">
-              <h3 className="h-28 w-full bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.60)_80%,_transparent_100%)] text-center font-licorice text-8xl">
+          <div className="relative flex h-2/3 w-full items-start bg-anthracite/50">
+            <div className="mt-5 flex w-full flex-col items-center px-5 text-paper">
+              <h3 className="w-full p-2 text-center font-licorice text-6xl xs:p-8 sm:text-7xl md:text-8xl">
                 Ce conteneur est vide...
               </h3>
-              <div className="w-full bg-[radial-gradient(circle_at_center,_rgba(171,171,171,0.60)_80%,_transparent_100%)] px-5 font-istok text-lg font-extrabold">
-                <p className="mt-2">...et il est disponible !</p>
+              <div className="w-2/3 px-5 text-center font-istok text-xs font-extrabold xs:text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl">
+                <p className="mt-5">...et il est disponible !</p>
                 <p>
                   Vous avez un projet et souhaitez un accompagnement sur la
                   conception, le développement et le déploiement de votre site
