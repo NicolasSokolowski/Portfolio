@@ -83,19 +83,19 @@ function Projects() {
 
   return (
     <div className="relative h-[92%] overflow-hidden">
-      <div className="absolute top-[4.5rem] w-full">
+      <div className="absolute sm:top-[10%] bottom-[15%] w-full">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
           draggable="false"
-          className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-12 w-28 rotate-180"}`}
+          className={`${currentProject === 0 ? "hidden" : "absolute left-0 lg:ml-12 sm:ml-10 xs:ml-5 ml-3 lg:w-28 sm:w-24 xs:w-20 w-14 rotate-180"}`}
           onClick={() => moveTrain(currentProject - 1)}
         />
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle"
           draggable="false"
-          className={`${currentProject === 2 ? "hidden " : "mr-12 w-28"} absolute right-0`}
+          className={`${currentProject === 2 ? "hidden " : "lg:mr-12 sm:mr-10 xs:mr-5 mr-3 lg:w-28 sm:w-24 xs:w-20 w-14"} absolute right-0`}
           onClick={() => moveTrain(currentProject + 1)}
         />
       </div>
@@ -106,34 +106,37 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex md:flex-row flex-col w-full h-2/3 items-center justify-center bg-anthracite opacity-80 md:gap-12 px-5 py-4">
-            <div className="absolute md:relative md:top-0 md:left-0 left-5 top-5 md:translate-x-0 sm:flex items-center justify-center md:h-3/4 xs:w-[11.5rem] md:w-80 w-[11.5rem] grayscale rounded-2xl bg-paper overflow-hidden">
+          <div className="relative flex md:flex-row flex-col w-full h-2/3 justify-center items-center bg-anthracite opacity-80 md:gap-12 gap-3 px-5 py-4">
+            <div className="flex items-center justify-between w-full md:bg-paper h-3/4 grayscale md:w-80 rounded-2xl gap-5 xs:gap-10 sm:gap-12">
               <video
                 src="/snapcard.mov"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="md:object-contain grayscale"
+                className="md:object-contain grayscale rounded-2xl w-36 md:w-full"
               />
+              <h3 className="text-paper font-licorice text-5xl xs:text-8xl sm:text-9xl md:hidden w-full text-center">
+                Snapcard
+              </h3>
             </div>
-            <div className="flex justify-center w-full md:h-3/4 md:w-1/2 flex-col xl:pt-20 md:pt-14 px-5 translate-y-32 md:translate-y-0 bg-paper text-anthracite grayscale rounded-2xl">
-              <h3 className="absolute md:top-5 md:left-1/2 -top-3/4 md:-translate-x-1/2 -translate-y-2/4 md:-translate-y-0 xs:right-1/4 xs:translate-x-1/3 translate-x-2/3 right-1/3 md:right-0 text-center font-licorice xl:text-8xl lg:text-7xl md:text-6xl sm:text-9xl xs:text-8xl text-6xl text-paper md:text-anthracite">
+            <div className="relative flex w-full h-3/4 md:w-1/2 flex-col xl:pt-10 md:pt-8 px-5 md:translate-y-0 bg-paper text-anthracite grayscale rounded-2xl">
+              <h3 className="text-center font-licorice xl:text-8xl lg:text-7xl md:text-6xl text-paper md:text-anthracite hidden md:block">
                 Snapcard
               </h3>
               <Link
                 to="https://playsnapcard.com"
                 target="_blank"
-                className="absolute lg:right-7 lg:top-6 md:top-5 right-5 -top-12 invert md:invert-0"
+                className="absolute lg:right-7 lg:top-6 md:top-5 right-5 -top-8 invert md:invert-0"
               >
                 <img
                   src="/external_link.png"
                   alt="Icon lien externe"
                   draggable="false"
-                  className="xl:w-8 lg:w-7 md:w-6 w-8"
+                  className="xl:w-8 lg:w-7 md:w-6 w-5"
                 />
               </Link>
-              <div className="md:px-5 py-2 font-istok xl:text-xl xs:text-lg md:text-base lg:text-lg text-xs font-extrabold">
+              <div className="md:px-5 py-2 font-istok xl:text-xl xs:text-lg md:text-base lg:text-lg text-xs font-extrabold overflow-hidden overflow-y-auto">
                 <p className="md:mt-5 mt-2">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
@@ -153,23 +156,23 @@ function Projects() {
           </div>
         )}
         {showProjectContent && currentProject === 1 && (
-          <div className="relative flex w-full items-center justify-center">
-            <div className="absolute right-28 top-2">
+          <div className="relative flex w-full items-center justify-center pointer-events-none">
+            {/* <div className="absolute right-28 top-2">
               <img
                 src="/sokologo.png"
                 alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 invert mix-blend-overlay"
               />
-            </div>
-            <div className="absolute left-28 top-2">
+            </div> */}
+            {/* <div className="absolute left-28 top-2">
               <img
                 src="/sokologo.png"
                 alt="Sokolo Lab logo"
                 draggable="false"
                 className="w-80 invert mix-blend-overlay"
               />
-            </div>
+            </div> */}
             <div className="mb-24 flex h-96 w-1/2 flex-col px-5 text-paper">
               <h3 className="text-center font-licorice text-8xl h-28 opacity-80">
                 Portfolio
@@ -232,11 +235,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="absolute bottom-0 h-1/4 w-full bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x" />
+      <div className="pointer-events-none absolute sm:bottom-0 -bottom-2 h-1/4 w-full bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x max-h-none max-w-none" />
 
       {/* Train */}
       <div
-        className="pointer-events-none absolute bottom-0"
+        className="pointer-events-none absolute sm:bottom-0 -bottom-2"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating
@@ -248,7 +251,7 @@ function Projects() {
           src="/train.png"
           alt="Image d'un train"
           draggable="false"
-          className="w-[512px]"
+          className="w-[512px] max-h-none max-w-none"
         />
       </div>
     </div>

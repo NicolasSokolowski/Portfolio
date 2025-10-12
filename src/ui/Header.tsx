@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 function Header() {
   return (
-    <div className="fixed top-5 z-50 h-[8%] w-full sm:top-0">
+    <div className="fixed top-6 z-50 w-full sm:top-0 sm:h-[8%]">
       <nav className="size-full">
-        <ol className="mx-8 flex h-full flex-col items-center bg-paper bg-opacity-40 font-istok font-extrabold text-anthracite sm:flex-row sm:justify-between lg:text-xl xl:text-2xl">
+        <ol className="mx-8 flex h-full flex-col items-center justify-center bg-paper bg-opacity-40 font-istok text-xs font-extrabold text-anthracite sm:flex-row sm:justify-between sm:text-base lg:text-xl xl:text-2xl">
           <li className="flex h-full items-center">DÉVELOPPEUR FULLSTACK</li>
           <li className="flex items-center gap-2 p-1 sm:p-0">
             <Link
@@ -18,7 +18,7 @@ function Header() {
                 src="/githublogo.png"
                 alt="Github logo"
                 draggable="false"
-                className="w-[2.6rem] outline-none grayscale transition-transform duration-300 ease-out hover:scale-110 xl:w-12"
+                className="w-8 outline-none grayscale transition-transform duration-300 ease-out hover:scale-110 sm:w-[2.6rem] xl:w-12"
               />
             </Link>
             <Link
@@ -31,7 +31,7 @@ function Header() {
                 src="/linkedinlogo.png"
                 alt="LinkedIn logo"
                 draggable="false"
-                className="w-8 outline-none transition-transform duration-300 ease-out [filter:grayscale(100%)_contrast(200%)] hover:scale-110 xl:w-[2.4rem]"
+                className="w-6 outline-none transition-transform duration-300 ease-out [filter:grayscale(100%)_contrast(200%)] hover:scale-110 sm:w-8 xl:w-[2.4rem]"
               />
             </Link>
           </li>
