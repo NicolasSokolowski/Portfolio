@@ -199,8 +199,8 @@ function Projects() {
         )}
         {showProjectContent && currentProject === 1 && (
           <div className="pointer-events-none relative flex h-2/3 w-full items-center justify-center bg-anthracite/50">
-            <div className="flex size-2/3 flex-col px-5 text-paper">
-              <h3 className="mb-10 pb-5 text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
+            <div className="flex size-3/4 flex-col justify-center px-5 text-paper">
+              <h3 className="mb-10 text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
                 Portfolio
               </h3>
               <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg lg:text-xl xl:text-2xl">
