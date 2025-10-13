@@ -6,7 +6,7 @@ function Header() {
     <div className="fixed top-6 z-50 w-full sm:top-0 sm:h-[8%]">
       <nav className="size-full">
         <ol className="flex h-full flex-col items-center justify-center bg-paper bg-opacity-40 px-8 font-istok text-xs font-extrabold text-anthracite sm:flex-row sm:justify-between sm:text-base lg:text-xl xl:text-2xl">
-          <li className="flex h-full items-center">DÉVELOPPEUR FULLSTACK</li>
+          <li className="flex h-full items-center">NICOLAS SOKOLOWSKI</li>
           <li className="flex items-center gap-2 p-1 sm:p-0">
             <Link
               to="https://github.com/nicolasSokolowski"
@@ -35,9 +35,7 @@ function Header() {
               />
             </Link>
           </li>
-          <li className="flex h-full items-center">
-            TYPESCRIPT NODE.JS / REACT
-          </li>
+          <li className="flex h-full items-center">DÉVELOPPEUR FULLSTACK</li>
         </ol>
       </nav>
     </div>
