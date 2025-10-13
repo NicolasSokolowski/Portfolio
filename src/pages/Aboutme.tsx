@@ -6,8 +6,8 @@ function Aboutme() {
   return (
     <div className="h-[92%]">
       <div className="flex h-full flex-col justify-center">
-        <div className="flex h-2/3 justify-center">
-          <div className="flex h-full w-1/2 items-center justify-center">
+        <div className="flex h-2/3 flex-col items-center justify-center sm:flex-row sm:items-center">
+          <div className="mt-10 flex h-full w-1/2 items-center justify-center">
             <img
               src="/sokolo_coding.png"
               className=""
@@ -15,12 +15,12 @@ function Aboutme() {
               draggable="false"
             />
           </div>
-          <div className="w-1/2">
-            <div className="flex size-full flex-col gap-20 text-anthracite">
-              <h2 className="text-center font-licorice text-9xl">
+          <div className="flex w-3/4 flex-col items-center text-center">
+            <div className="flex flex-col gap-6 text-anthracite sm:w-3/4 sm:gap-12 md:gap-8 lg:gap-14">
+              <h2 className="font-licorice text-4xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
                 À propos de moi
               </h2>
-              <div className="mx-36 flex w-3/4 flex-col font-istok text-2xl">
+              <div className="mx-1 flex flex-col font-istok text-xs sm:text-sm md:text-sm xl:text-xl 2xl:text-2xl">
                 <div>
                   Développeur web de formation, j’interviens dans la conception
                   et la réalisation de solutions numériques adaptées aux besoins
@@ -39,7 +39,7 @@ function Aboutme() {
                   encore en phase de conception ou déjà avancés.
                 </div>
                 <button
-                  className="mr-4 mt-2 text-end text-blue-400"
+                  className="mr-4 mt-2 text-blue-400"
                   onClick={() => navigate("/services")}
                 >
                   En savoir plus
