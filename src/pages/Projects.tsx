@@ -236,7 +236,7 @@ function Projects() {
                 </p>
                 <p>
                   Je reste également disponible pour toute autre mission ou
-                  collaboration..
+                  collaboration.
                 </p>
               </div>
             </div>

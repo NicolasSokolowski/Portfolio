@@ -16,21 +16,7 @@ export default {
     },
     extend: {
       height: {
-        "screen-dvh": "100dvh",
-        "100": "25rem",
-        "112": "28rem",
-        "128": "32rem",
-        "144": "36rem",
-        "160": "40rem",
-        "192": "48rem"
-      },
-      width: {
-        "100": "25rem",
-        "112": "28rem",
-        "128": "32rem",
-        "144": "36rem",
-        "160": "40rem",
-        "192": "48rem"
+        "screen-dvh": "100dvh"
       },
       colors: {
         anthracite: "#303030",
