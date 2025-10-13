@@ -6,12 +6,12 @@ function Services() {
   return (
     <div className="h-[92%]">
       <div className="flex h-full flex-col justify-center">
-        <div className="mb-14 flex h-2/3 flex-col items-center sm:mb-0 sm:h-auto sm:flex-row">
+        <div className="mt-32 flex h-2/3 flex-col items-center justify-center sm:flex-row">
           <div className="flex w-1/2 items-center sm:hidden">
             <img src="/sokologo.png" alt="Sokolo Lab logo" draggable="false" />
           </div>
           <div className="flex h-full items-center justify-center sm:w-1/2">
-            <div className="flex h-full w-4/5 flex-col items-center gap-8 text-anthracite sm:justify-center lg:gap-10 xl:gap-12">
+            <div className="flex h-full w-4/5 flex-col items-center gap-8 text-anthracite sm:h-auto sm:justify-center lg:gap-10 xl:gap-12">
               <h2 className="text-center font-licorice text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl">
                 Mes services
               </h2>
