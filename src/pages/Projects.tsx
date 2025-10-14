@@ -122,8 +122,8 @@ function Projects() {
   };
 
   return (
-    <div className="relative h-[92%] overflow-hidden">
-      <div className="absolute bottom-[15%] w-full sm:top-[10%]">
+    <div className="relative h-full translate-y-[-12%]">
+      <div className="absolute bottom-[15%] z-50 w-full">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"

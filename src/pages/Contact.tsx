@@ -25,6 +25,10 @@ function Contact() {
       const width = window.innerWidth;
       let calculatedRows = 6;
 
+      if (width < 640) {
+        calculatedRows = 5;
+      }
+
       if (width > 768) {
         calculatedRows = 7;
       }
@@ -130,16 +134,16 @@ function Contact() {
   };
 
   return (
-    <div className="z-30 h-[92%] overflow-hidden">
-      <div className="z-10 flex h-full flex-col justify-center">
-        <div className="mx-auto flex h-1/2 w-full">
+    <div className="z-30">
+      <div className="z-10 flex flex-col justify-center">
+        <div className="mx-auto flex w-full">
           <div className="flex size-full justify-start">
-            <div className="mx-20 flex size-full text-anthracite lg:items-center lg:justify-between">
-              <h2 className="absolute bottom-[36rem] left-1/3 translate-x-20 rotate-[24deg] font-licorice text-4xl xs:-translate-x-20 xs:rotate-[-14deg] sm:bottom-[40rem] sm:text-6xl md:bottom-[44rem] md:left-1/4 lg:left-10 lg:top-1/2 lg:block lg:translate-x-0 lg:-rotate-0 lg:text-7xl xl:left-20 xl:text-8xl 2xl:text-9xl ">
+            <div className="relative mx-20 flex size-full text-anthracite lg:items-center lg:justify-between">
+              <h2 className="absolute left-1/3 top-14 translate-x-16 rotate-[15deg] font-licorice text-3xl xs:-translate-x-20 xs:rotate-[-14deg] sm:bottom-[40rem] sm:text-6xl md:bottom-[44rem] md:left-1/4 lg:left-10 lg:top-1/2 lg:block lg:translate-x-0 lg:-rotate-0 lg:text-7xl xl:left-20 xl:text-8xl 2xl:text-9xl ">
                 Contactez-moi
               </h2>
               <form
-                className="absolute bottom-40 left-[-17rem] z-30 flex translate-x-72 rotate-[25deg] flex-col font-licorice text-anthracite xs:-left-56 xs:bottom-[11.5rem] xs:rotate-[-16deg] sm:-left-48 sm:w-72 sm:translate-x-[20.5rem] md:-left-28 md:bottom-[13.5rem] md:w-80 lg:bottom-[17rem] lg:left-28 lg:w-96 xl:left-1/4"
+                className="absolute left-[-21.25rem] top-24 z-30 flex translate-x-72 rotate-[15.5deg] flex-col font-licorice text-anthracite xs:-left-56 xs:bottom-[11.5rem] xs:rotate-[-16deg] sm:-left-48 sm:w-72 sm:translate-x-[20.5rem] md:-left-28 md:bottom-[13.5rem] md:w-80 lg:bottom-[17rem] lg:left-28 lg:w-96 xl:left-1/4"
                 onSubmit={handleSubmit}
               >
                 <button
@@ -164,9 +168,9 @@ function Contact() {
                     />
                   )}
                 </button>
-                <div className="relative flex flex-col text-xl md:text-2xl lg:text-3xl">
+                <div className="relative flex flex-col text-lg md:text-2xl lg:text-3xl">
                   <h3>Cher Nicolas,</h3>
-                  <p className="mt-5 flex flex-wrap items-center">
+                  <p className="mt-2 flex flex-wrap items-center">
                     je t'écris ces mots concernant
                   </p>
                   <p>
@@ -176,35 +180,35 @@ function Contact() {
                       value={contact.subject}
                       type="text"
                       onChange={handleChange}
-                      className={`w-72 border-anthracite bg-transparent text-xl font-bold outline-none md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.subject ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
+                      className={`w-60 border-anthracite bg-transparent text-xl font-bold outline-none md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.subject ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
                       placeholder="_______________________"
                       autoComplete="off"
                     />
                   </p>
-                  <p className="mt-5">À ce sujet,</p>
+                  <p className="mt-2">À ce sujet,</p>
                   <textarea
                     id="message"
                     name="message"
                     value={contact.message}
                     onChange={handleChange}
-                    className={`scrollbar-hide resize-none border-anthracite bg-transparent text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.message ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
+                    className={`scrollbar-hide w-60 resize-none border-anthracite bg-transparent text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.message ? "placeholder:text-red-700/50" : "placeholder:text-anthracite/40"}`}
                     rows={rows}
                     placeholder={"_".repeat(154)}
                     autoComplete="off"
                   />{" "}
-                  <p className="mt-5 text-end">Signature</p>
+                  <p className="mt-2 text-end">Signature</p>
                   <input
                     id="email"
                     name="email"
                     value={contact.email}
                     type="text"
                     onChange={handleChange}
-                    className={`mt-2 border-anthracite bg-transparent text-end text-xl font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.email ? "text-red-700/70 placeholder:text-red-700/60" : "placeholder:text-anthracite/40"}`}
+                    className={` mt-2 w-60 border-anthracite bg-transparent text-end text-lg font-bold outline-none xs:w-72 md:w-80 md:text-2xl lg:w-96 lg:text-3xl ${error.email ? "text-red-700/70 placeholder:text-red-700/60" : "placeholder:text-anthracite/40"}`}
                     placeholder="votre.adresse.mail@example.com"
                     autoComplete="off"
                   />
                 </div>
-                <div className="absolute -top-10 ml-7 w-64 text-sm text-red-700 xs:left-full xs:top-16 xs:w-32 sm:ml-10 md:top-24 lg:w-64 lg:text-2xl">
+                <div className="absolute -top-8 ml-7 w-64 text-sm text-red-700 xs:left-full xs:top-16 xs:w-32 sm:ml-10 md:top-24 lg:w-64 lg:text-2xl">
                   {error.subject}
                 </div>
                 <div
@@ -223,7 +227,7 @@ function Contact() {
                 src="/handnote.png"
                 alt="Une main tenant une feuille de papier"
                 draggable="false"
-                className="pointer-events-none absolute -bottom-20 -left-72 size-[768px] max-h-none max-w-none rotate-[28deg] opacity-90 xs:-bottom-20 xs:-left-36 xs:-rotate-12 sm:-left-28 md:-left-20 md:size-[896px] lg:left-28 lg:size-[1024px] xl:left-1/4"
+                className="pointer-events-none absolute left-72 top-2 size-[638px] max-h-none max-w-none rotate-[18deg] opacity-90 xs:-bottom-20 xs:-left-36 xs:-rotate-12 sm:-left-28 md:-left-20 md:size-[896px] lg:left-28 lg:size-[1024px] xl:left-1/4"
               />
             </div>
           </div>

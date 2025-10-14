@@ -4,13 +4,12 @@ function Aboutme() {
   const navigate = useNavigate();
 
   return (
-    <div className="h-[92%]">
-      <div className="flex h-full flex-col justify-center">
+    <div className="h-full sm:flex">
+      <div className="flex flex-col justify-start sm:justify-center">
         <div className="flex h-2/3 flex-col items-center justify-center sm:flex-row sm:items-center">
-          <div className="mt-10 flex h-full w-1/2 items-center justify-center">
+          <div className="flex h-full w-1/2 items-center justify-center">
             <img
               src="/sokolo_coding.png"
-              className=""
               alt="Dessin de Nicolas devant son PC"
               draggable="false"
             />
@@ -39,7 +38,7 @@ function Aboutme() {
                   encore en phase de conception ou déjà avancés.
                 </div>
                 <button
-                  className="mr-4 mt-2 text-blue-400"
+                  className="mr-4 mt-2 pb-12 text-blue-400 sm:pb-0"
                   onClick={() => navigate("/services")}
                 >
                   En savoir plus

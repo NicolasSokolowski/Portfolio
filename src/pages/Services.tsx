@@ -4,18 +4,18 @@ function Services() {
   const navigate = useNavigate();
 
   return (
-    <div className="h-[92%]">
-      <div className="flex h-full flex-col justify-center">
-        <div className="mt-32 flex h-2/3 flex-col items-center justify-center sm:flex-row">
+    <div className="h-full sm:flex">
+      <div className="flex flex-col items-center justify-center">
+        <div className="flex h-2/3 flex-col items-center justify-center sm:flex-row">
           <div className="flex w-1/2 items-center sm:hidden">
             <img src="/sokologo.png" alt="Sokolo Lab logo" draggable="false" />
           </div>
-          <div className="flex h-full items-center justify-center sm:w-1/2">
+          <div className="flex h-full items-center justify-center pb-20 sm:w-1/2 sm:pb-0">
             <div className="flex h-full w-4/5 flex-col items-center gap-8 text-anthracite sm:h-auto sm:justify-center lg:gap-10 xl:gap-12">
               <h2 className="text-center font-licorice text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl">
                 Mes services
               </h2>
-              <div className="h-[65%] overflow-hidden overflow-y-auto sm:h-full">
+              <div className="h-full">
                 <div className="flex w-full flex-col text-center font-istok sm:text-sm md:text-base xl:text-lg">
                   <p>
                     Vous souhaitez développer votre visibilité ou celle de votre

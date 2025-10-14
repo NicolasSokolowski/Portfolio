@@ -4,9 +4,11 @@ import Header from "./Header";
 
 function AppLayout() {
   return (
-    <div className="relative h-screen overflow-hidden bg-paper">
+    <div className="relative h-screen-dvh overflow-hidden overflow-y-auto bg-paper">
       <Header />
-      <Outlet />
+      <div className="h-[88%]">
+        <Outlet />
+      </div>
       <NavBar />
     </div>
   );
