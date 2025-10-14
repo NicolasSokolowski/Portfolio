@@ -12,7 +12,8 @@ export default {
     },
     fontFamily: {
       licorice: ['"Licorice"', "cursive"],
-      istok: ['"Istok Web"', "sans-serif"]
+      istok: ['"Istok Web"', "sans-serif"],
+      matrix: ['"Matrix Code NFI"', "ui-monospace", "monospace"]
     },
     extend: {
       height: {
@@ -26,6 +27,15 @@ export default {
         "10xl": "10rem", // 160px
         "11xl": "12rem", // 192px
         "12xl": "14rem" // 224px
+      },
+      keyframes: {
+        blink: {
+          "0%, 50%, 100%": { opacity: "1" },
+          "25%, 75%": { opacity: "0" }
+        }
+      },
+      animation: {
+        blink: "blink 1.5s steps(1, start) infinite"
       }
     }
   },
