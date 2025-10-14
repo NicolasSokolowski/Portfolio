@@ -162,7 +162,7 @@ function Projects() {
                 Snapcard
               </h3>
             </div>
-            <div className="relative flex h-3/4 w-full flex-col rounded-xl  px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:rounded-2xl md:pt-8 xl:pt-10">
+            <div className="relative flex h-3/4 w-full flex-col rounded-xl  px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:rounded-2xl">
               <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
                 Snapcard
               </h3>
@@ -178,7 +178,7 @@ function Projects() {
                   className="w-5 md:w-6 lg:w-7 xl:w-8 "
                 />
               </Link>
-              <div className="overflow-hidden overflow-y-auto py-2 text-center font-istok text-xs font-extrabold xs:text-lg md:px-5 md:text-base lg:text-lg xl:text-xl">
+              <div className="text-center font-istok text-xs font-extrabold xs:text-lg md:px-5 md:text-base lg:text-lg xl:text-xl">
                 <p className="mt-2 md:mt-5">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
