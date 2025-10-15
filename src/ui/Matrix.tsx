@@ -14,7 +14,7 @@ const DEFAULT_CHARSET =
   "アァカサタナハマヤャラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 export default function MatrixDiv({
-  className = "-left-4 -top-11 h-96 w-full rounded-2xl overflow-hidden bg-black relative",
+  className = "md:-left-4 md:-top-9 sm:-top-7 sm:-left-3 -left-2 -top-4 size-full rounded-2xl overflow-hidden bg-black relative",
   fontSize = 16,
   density = 1.0,
   speed = 1.0,

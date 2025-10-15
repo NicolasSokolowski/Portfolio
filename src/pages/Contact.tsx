@@ -27,10 +27,14 @@ function Contact() {
       let calculatedRows = 6;
 
       if (width < 640) {
+        calculatedRows = 4;
+      }
+
+      if (width < 1024) {
         calculatedRows = 5;
       }
 
-      if (width > 768) {
+      if (width > 1024) {
         calculatedRows = 6;
       }
 
@@ -142,13 +146,20 @@ function Contact() {
         onSubmit={handleSubmit}
         className="relative size-full
           bg-[url('/computer.png')]
-          bg-[length:1148px]
-          bg-left-bottom
-          bg-no-repeat 
-          [background-position-x:-2rem] 
-          [background-position-y:-5rem]"
+          bg-[length:644px]
+          bg-center
+          bg-no-repeat
+          [background-position-x:-7.5rem]
+          [background-position-y:-3rem] 
+          sm:bg-[length:892px]
+          sm:[background-position-x:-7rem] 
+          sm:[background-position-y:1rem]
+          md:bg-[length:1024px] 
+          lg:bg-[length:1148px]
+          lg:[background-position-x:-2rem] 
+          lg:[background-position-y:-5rem]"
       >
-        <div className="sticky left-72 top-40 h-96 w-[31.5rem] font-istok text-green-500">
+        <div className="m:h-[19rem] sticky left-14 top-20 h-56  w-[17.8rem] font-istok text-green-500 sm:left-[8.5rem] sm:top-[12.5rem] sm:w-[24.5rem] md:left-44 md:top-[14.4rem] md:h-[21.5rem] md:w-[27.9rem] lg:left-72 lg:top-40 lg:h-96 lg:w-[31.5rem]">
           {overlayText ? (
             <MatrixDiv
               speed={0.15}
@@ -156,9 +167,9 @@ function Contact() {
               overlayText={overlayText}
             />
           ) : (
-            <>
+            <div className="text-xs sm:text-sm md:text-base">
               Hello Nicolas,
-              <p className="mt-2">je voulais te parler de :</p>
+              <p className="sm:mt-2">je voulais te parler de :</p>
               <p>
                 <input
                   id="subject"
@@ -166,18 +177,18 @@ function Contact() {
                   value={contact.subject}
                   type="text"
                   onChange={handleChange}
-                  className={`w-[29rem] border-anthracite bg-transparent ${contact.subject ? "" : "animate-blink"} font-bold outline-none ${error.subject ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                  className={`w-[19rem] border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[29rem] ${contact.subject ? "" : "animate-blink"} font-bold outline-none ${error.subject ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
                   placeholder="|"
                   autoComplete="off"
                 />
               </p>
-              <p className="mt-2">À ce sujet,</p>
+              <p className="mt-1 sm:mt-2">À ce sujet,</p>
               <textarea
                 id="message"
                 name="message"
                 value={contact.message}
                 onChange={handleChange}
-                className={`scrollbar-hide w-[29rem] resize-none border-anthracite bg-transparent ${contact.message ? "" : "animate-blink"} font-bold outline-none ${error.message ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                className={`scrollbar-hide w-[16.5rem] resize-none border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[29rem] ${contact.message ? "" : "animate-blink"} font-bold outline-none ${error.message ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
                 rows={rows}
                 placeholder="|"
                 autoComplete="off"
@@ -190,21 +201,21 @@ function Contact() {
                   value={contact.email}
                   type="text"
                   onChange={handleChange}
-                  className={`ml-4 w-[22rem] border-anthracite bg-transparent text-end outline-none ${contact.email ? "" : "animate-blink"} ${error.email ? "animate-blink text-red-500 placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                  className={`ml-4 w-44 border-anthracite bg-transparent text-end outline-none sm:w-64 md:w-72 lg:w-[22rem] ${contact.email ? "" : "animate-blink"} ${error.email ? "animate-blink text-red-500 placeholder:text-red-500" : "placeholder:text-green-500"}`}
                   placeholder="|"
                   autoComplete="off"
                 />
               </div>
-              <div className="mt-3 flex w-full justify-start">
+              <div className="flex w-full justify-start sm:mt-2 md:mt-1 lg:mt-3">
                 <button
                   type="submit"
                   disabled={overlayText !== ""}
-                  className="w-20 bg-green-500 text-white outline-none "
+                  className="w-16 bg-green-500 text-white outline-none sm:w-20 "
                 >
                   Envoyer
                 </button>
               </div>
-            </>
+            </div>
           )}
         </div>
       </form>
