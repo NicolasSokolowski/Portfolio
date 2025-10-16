@@ -26,12 +26,12 @@ function Contact() {
       const width = window.innerWidth;
       let calculatedRows = 6;
 
-      if (width < 640) {
-        calculatedRows = 4;
-      }
-
       if (width < 1024) {
         calculatedRows = 5;
+      }
+
+      if (width < 640) {
+        calculatedRows = 4;
       }
 
       if (width > 1024) {
@@ -141,25 +141,22 @@ function Contact() {
   };
 
   return (
-    <div className="h-full overflow-hidden">
+    <div className="flex size-full items-center justify-center overflow-hidden">
       <form
         onSubmit={handleSubmit}
-        className="relative size-full
+        className="relative z-30 size-full
           bg-[url('/computer.png')]
-          bg-[length:644px]
+          bg-[length:772px]
           bg-center
           bg-no-repeat
-          [background-position-x:-7.5rem]
           [background-position-y:-3rem] 
           sm:bg-[length:892px]
-          sm:[background-position-x:-7rem] 
           sm:[background-position-y:1rem]
           md:bg-[length:1024px] 
           lg:bg-[length:1148px]
-          lg:[background-position-x:-2rem] 
           lg:[background-position-y:-5rem]"
       >
-        <div className="m:h-[19rem] sticky left-14 top-20 h-56  w-[17.8rem] font-istok text-green-500 sm:left-[8.5rem] sm:top-[12.5rem] sm:w-[24.5rem] md:left-44 md:top-[14.4rem] md:h-[21.5rem] md:w-[27.9rem] lg:left-72 lg:top-40 lg:h-96 lg:w-[31.5rem]">
+        <div className="fixed left-1/2 top-52 h-[16.5rem] w-[21.5rem] -translate-x-44 font-istok text-green-500 sm:top-[17.5rem] sm:h-[19rem] sm:w-[24.2rem] sm:-translate-x-1/2 md:top-[19rem] md:h-[22rem] md:w-[28rem] lg:top-60 lg:h-96 lg:w-[31.5rem]">
           {overlayText ? (
             <MatrixDiv
               speed={0.15}
@@ -167,7 +164,7 @@ function Contact() {
               overlayText={overlayText}
             />
           ) : (
-            <div className="text-xs sm:text-sm md:text-base">
+            <div className="text-sm md:text-base">
               Hello Nicolas,
               <p className="sm:mt-2">je voulais te parler de :</p>
               <p>
@@ -177,7 +174,7 @@ function Contact() {
                   value={contact.subject}
                   type="text"
                   onChange={handleChange}
-                  className={`w-[19rem] border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[29rem] ${contact.subject ? "" : "animate-blink"} font-bold outline-none ${error.subject ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                  className={`w-[19rem] border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[28rem] ${contact.subject ? "" : "animate-blink"} font-bold outline-none ${error.subject ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
                   placeholder="|"
                   autoComplete="off"
                 />
@@ -188,7 +185,7 @@ function Contact() {
                 name="message"
                 value={contact.message}
                 onChange={handleChange}
-                className={`scrollbar-hide w-[16.5rem] resize-none border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[29rem] ${contact.message ? "" : "animate-blink"} font-bold outline-none ${error.message ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                className={`scrollbar-hide w-[19rem] resize-none border-anthracite bg-transparent sm:w-[22.5rem] md:w-[25rem] lg:w-[28rem] ${contact.message ? "" : "animate-blink"} font-bold outline-none ${error.message ? "placeholder:text-red-500" : "placeholder:text-green-500"}`}
                 rows={rows}
                 placeholder="|"
                 autoComplete="off"
@@ -201,12 +198,12 @@ function Contact() {
                   value={contact.email}
                   type="text"
                   onChange={handleChange}
-                  className={`ml-4 w-44 border-anthracite bg-transparent text-end outline-none sm:w-64 md:w-72 lg:w-[22rem] ${contact.email ? "" : "animate-blink"} ${error.email ? "animate-blink text-red-500 placeholder:text-red-500" : "placeholder:text-green-500"}`}
+                  className={`mr-5 w-52 border-anthracite bg-transparent text-end outline-none sm:w-64 md:w-72 lg:w-[21.5rem] ${contact.email ? "" : "animate-blink"} ${error.email ? "animate-blink text-red-500 placeholder:text-red-500" : "placeholder:text-green-500"}`}
                   placeholder="|"
                   autoComplete="off"
                 />
               </div>
-              <div className="flex w-full justify-start sm:mt-2 md:mt-1 lg:mt-3">
+              <div className="mt-1 flex w-full justify-start lg:mt-2">
                 <button
                   type="submit"
                   disabled={overlayText !== ""}
