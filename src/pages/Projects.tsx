@@ -122,20 +122,20 @@ function Projects() {
   };
 
   return (
-    <div className="relative h-full translate-y-[-12%]">
-      <div className="absolute bottom-[15%] z-50 w-full">
+    <div className="relative flex h-full translate-y-[-12%] sm:translate-y-[-5%]">
+      <div className="absolute bottom-[15%] z-50 w-full sm:top-[7%]">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
           draggable="false"
-          className={`${currentProject === 2 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12 lg:w-28"}`}
+          className={`${currentProject === 2 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12"}`}
           onClick={() => moveTrain(currentProject + 1)}
         />
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle"
           draggable="false"
-          className={`${currentProject === 0 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12 lg:w-28"} absolute right-0`}
+          className={`${currentProject === 0 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12"} absolute right-0`}
           onClick={() => moveTrain(currentProject - 1)}
         />
       </div>
@@ -245,11 +245,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="pointer-events-none absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
+      <div className="pointer-events-none absolute -bottom-10 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
 
       {/* Train */}
       <div
-        className="pointer-events-none absolute -bottom-2 sm:bottom-0"
+        className="pointer-events-none absolute -bottom-10 sm:bottom-0"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating
