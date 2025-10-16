@@ -128,15 +128,15 @@ function Projects() {
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
           draggable="false"
-          className={`${currentProject === 2 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12"}`}
-          onClick={() => moveTrain(currentProject + 1)}
+          className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12"}`}
+          onClick={() => moveTrain(currentProject - 1)}
         />
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle"
           draggable="false"
-          className={`${currentProject === 0 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12"} absolute right-0`}
-          onClick={() => moveTrain(currentProject - 1)}
+          className={`${currentProject === 2 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12"} absolute right-0`}
+          onClick={() => moveTrain(currentProject + 1)}
         />
       </div>
       <div
