@@ -146,7 +146,7 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-2 bg-anthracite/50 px-5 py-2 md:flex-row md:gap-12 lg:items-center">
+          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-2 bg-anthracite/50 p-2 md:flex-row md:gap-12 lg:items-center">
             <div className="flex h-1/2 w-4/5 items-center justify-center gap-10 xs:gap-16 sm:gap-12 md:w-[30%] md:rounded-2xl">
               <video
                 src="/snapcard.mov"
@@ -162,7 +162,7 @@ function Projects() {
                 Snapcard
               </h3>
             </div>
-            <div className="relative flex h-2/5 w-full flex-col justify-start rounded-xl px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
+            <div className="relative flex h-2/5 w-full flex-col justify-start rounded-xl px-1 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
               <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
                 Snapcard
               </h3>
