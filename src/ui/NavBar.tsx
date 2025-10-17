@@ -63,7 +63,7 @@ export default function NavBar() {
             return (
               <button
                 key={item.path}
-                className="relative flex h-full items-center px-2"
+                className="relative flex h-full items-center"
                 onClick={() => navigate(item.path)}
               >
                 {isActive ? (
