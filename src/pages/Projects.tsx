@@ -140,7 +140,7 @@ function Projects() {
         />
       </div>
       <div
-        className="z-10 flex size-full items-center space-x-4 bg-[url('/fullcontainers.png')] bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
+        className="flex size-full items-center space-x-4 bg-[url('/fullcontainers.png')] bg-[length:325%] bg-repeat-x transition-all duration-1000 ease-in-out"
         style={{
           backgroundPosition: `${bgPosition} center`
         }}
