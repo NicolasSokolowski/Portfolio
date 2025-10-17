@@ -72,7 +72,7 @@ function Projects() {
 
   // Déplacement du fond selon le projet courant
   useEffect(() => {
-    const positions = ["95%", "50%", "3%"];
+    const positions = ["3%", "50%", "95%"];
     setBgPosition(positions[currentProject] || "center");
   }, [currentProject]);
 
@@ -122,8 +122,8 @@ function Projects() {
   };
 
   return (
-    <div className="relative flex h-full translate-y-[-12%] sm:translate-y-[-5%]">
-      <div className="absolute bottom-[15%] z-50 w-full sm:top-[7%]">
+    <div className="relative flex h-full translate-y-[-12%]">
+      <div className="absolute bottom-[15%] z-50 w-full sm:top-[11%]">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
@@ -146,15 +146,15 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-3 bg-anthracite/50 px-5 py-4 md:flex-row md:gap-12">
-            <div className="flex h-3/4 w-full items-center justify-between gap-5 xs:gap-10 sm:gap-12 md:w-80 md:rounded-2xl ">
+          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-2 bg-anthracite/50 px-5 py-2 md:flex-row md:gap-12 lg:items-center">
+            <div className="flex h-1/2 w-4/5 items-center justify-center gap-10 xs:gap-16 sm:gap-12 md:w-[30%] md:rounded-2xl">
               <video
                 src="/snapcard.mov"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="w-36 rounded-2xl opacity-70 grayscale [mask-image:radial-gradient(circle_at_center,white_40%,transparent_80%)] [mask-position:center]
+                className="w-1/2 rounded-2xl opacity-70 grayscale [mask-image:radial-gradient(circle_at_center,white_40%,transparent_80%)] [mask-position:center]
              [mask-repeat:no-repeat]
              [mask-size:100%_100%] xs:w-40 sm:w-48 md:w-80"
               />
@@ -162,14 +162,14 @@ function Projects() {
                 Snapcard
               </h3>
             </div>
-            <div className="relative flex h-3/4 w-full flex-col rounded-xl  px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:rounded-2xl">
+            <div className="relative flex h-2/5 w-full flex-col justify-start rounded-xl px-5 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
               <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
                 Snapcard
               </h3>
               <Link
                 to="https://playsnapcard.com"
                 target="_blank"
-                className="absolute -top-8 right-5 invert md:top-5 lg:right-7 lg:top-6"
+                className="absolute -top-8 right-5 invert md:top-[10%] lg:right-7 lg:top-6"
               >
                 <img
                   src="/external_link.png"
@@ -178,8 +178,8 @@ function Projects() {
                   className="w-5 md:w-6 lg:w-7 xl:w-8 "
                 />
               </Link>
-              <div className="text-center font-istok text-xs font-extrabold xs:text-lg md:px-5 md:text-base lg:text-lg xl:text-xl">
-                <p className="mt-2 md:mt-5">
+              <div className="text-center font-istok text-xs font-extrabold xs:text-sm sm:text-base md:px-2 md:text-sm lg:text-base xl:text-xl">
+                <p className="mt-2 md:mt-5 lg:mt-3">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
                   puis de renforcer sa mémoire en faisant des entraînements.
@@ -189,7 +189,7 @@ function Projects() {
                   des cartes suivant le ressenti de l'utilisateur et permet de
                   séparer ce qui est assimilé de ce qui ne l'est pas.
                 </p>
-                <p className="mt-5 md:mt-8">Stack technique :</p>
+                <p className="mt-2 md:mt-2 lg:mt-8">Stack technique :</p>
                 <p>
                   TypeScript, Node.js, Express, React, Redux, PostgreSQL, Docker
                 </p>
@@ -219,7 +219,7 @@ function Projects() {
         )}
         {showProjectContent && currentProject === 2 && (
           <div className="relative flex h-2/3 w-full items-center bg-anthracite/50">
-            <div className="mb-5 flex w-full flex-col items-center px-5 text-paper">
+            <div className="flex w-full flex-col items-center px-5 text-paper">
               <h3 className="w-full p-2 text-center font-licorice text-6xl xs:p-8 sm:text-7xl md:text-8xl">
                 Ce conteneur est vide...
               </h3>
@@ -245,11 +245,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="pointer-events-none absolute -bottom-10 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
+      <div className="pointer-events-none absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
 
       {/* Train */}
       <div
-        className="pointer-events-none absolute -bottom-10 sm:bottom-0"
+        className="pointer-events-none absolute -bottom-2 sm:bottom-0"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating
