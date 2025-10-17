@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 function Header() {
   return (
     <div className="z-50 h-24 w-full sm:h-[8%]">
-      <nav className="size-full">
+      <nav className="relative size-full">
         <ol className="flex h-full flex-col items-center justify-center bg-paper px-8 font-istok text-xs font-extrabold text-anthracite sm:flex-row sm:justify-between sm:text-base lg:text-xl xl:text-2xl">
           <li className="flex items-center">NICOLAS SOKOLOWSKI</li>
           <li className="flex items-center gap-2 p-1 sm:p-0">
@@ -33,7 +33,20 @@ function Header() {
                 className="w-6 outline-none transition-transform duration-300 ease-out [filter:grayscale(100%)_contrast(200%)] hover:scale-110 sm:w-8 xl:w-[2.4rem]"
               />
             </Link>
+            <Link
+              to="/home"
+              aria-label="Lien vers les documents du site"
+              draggable="false"
+            >
+              <img
+                src="/tos_icon.png"
+                alt="ToS logo"
+                draggable="false"
+                className="w-[1.85rem] outline-none transition-transform duration-300 ease-out [filter:grayscale(100%)_contrast(200%)] hover:scale-110 sm:w-10 xl:w-[2.9rem]"
+              />
+            </Link>
           </li>
+
           <li className="flex items-center">DÉVELOPPEUR FULLSTACK</li>
         </ol>
       </nav>
