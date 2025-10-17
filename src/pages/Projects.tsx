@@ -11,7 +11,7 @@ function Projects() {
   const [stationPositions, setStationPositions] = useState<number[]>([]);
   const [bgPosition, setBgPosition] = useState("center");
   const [showProjectContent, setShowProjectContent] = useState(true);
-  const [train, setTrain] = useState("");
+  const [train, setTrain] = useState("/minitrain.png");
 
   useEffect(() => {
     const selectTrain = () => {
