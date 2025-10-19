@@ -15,7 +15,7 @@ function Aboutme() {
           />
         </div>
         <div className="flex flex-col items-center px-5 text-center sm:w-3/4">
-          <div className="flex flex-col gap-6 pb-16 text-anthracite sm:w-3/4 sm:gap-12 sm:pb-0 md:gap-8 lg:gap-14">
+          <div className="flex flex-col gap-6 pb-20 text-anthracite sm:w-3/4 sm:gap-12 sm:pb-0 md:gap-8 lg:gap-14">
             <h2 className="font-licorice text-4xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
               À propos de moi
             </h2>
