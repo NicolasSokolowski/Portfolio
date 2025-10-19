@@ -122,8 +122,8 @@ function Projects() {
   };
 
   return (
-    <div className="relative flex h-full translate-y-[-12%]">
-      <div className="absolute bottom-[15%] z-50 w-full sm:top-[11%]">
+    <div className="relative flex h-full translate-y-[-12%] justify-center sm:translate-y-[-8%]">
+      <div className="absolute bottom-[15%] w-full sm:top-[11%]">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
@@ -245,11 +245,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
+      <div className="pointer-events-none absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
 
       {/* Train */}
       <div
-        className="absolute -bottom-2 sm:bottom-0"
+        className="pointer-events-none absolute -bottom-2 sm:bottom-0"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating
