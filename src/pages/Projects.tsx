@@ -123,7 +123,7 @@ function Projects() {
 
   return (
     <div className="relative flex h-full translate-y-[-12%]">
-      <div className="absolute bottom-[15%] w-full sm:top-[11%]">
+      <div className="absolute bottom-[15%] z-50 w-full sm:top-[11%]">
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle inversée"
@@ -162,14 +162,14 @@ function Projects() {
                 Snapcard
               </h3>
             </div>
-            <div className="relative flex h-2/5 w-full flex-col justify-start rounded-xl px-4 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
+            <div className="relative flex h-2/5 w-full flex-col justify-center rounded-xl px-4 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
               <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
                 Snapcard
               </h3>
               <Link
                 to="https://playsnapcard.com"
                 target="_blank"
-                className="absolute right-5 top-[-10%] invert lg:-right-10 lg:-top-1/4"
+                className="absolute right-5 top-[-15%] invert lg:-right-10 lg:-top-1/4"
               >
                 <img
                   src="/external_link.png"
@@ -178,8 +178,8 @@ function Projects() {
                   className="w-5 md:w-6 lg:w-7 xl:w-8"
                 />
               </Link>
-              <div className="text-center font-istok text-xs font-extrabold xs:text-sm sm:text-base md:px-2 md:text-sm lg:text-base xl:text-xl">
-                <p className="mt-2 md:mt-5 lg:mt-3">
+              <div className="text-center font-istok text-[0.7rem] font-extrabold xs:text-sm sm:text-base md:px-2 md:text-sm lg:text-base xl:text-xl">
+                <p className="md:mt-5 lg:mt-3">
                   Snapcard est un outil d'aide aux révisions de type flashcards.
                   L'idée pour l'utilisateur, est de créer des decks de cartes,
                   puis de renforcer sa mémoire en faisant des entraînements.
@@ -199,8 +199,8 @@ function Projects() {
         )}
         {showProjectContent && currentProject === 1 && (
           <div className="relative flex h-2/3 w-full items-center justify-center bg-anthracite/50">
-            <div className="flex size-3/4 flex-col justify-center px-5 text-paper">
-              <h3 className="mb-10 text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
+            <div className="flex h-3/4 flex-col justify-center px-5 text-paper">
+              <h3 className="flex h-1/3 items-start justify-center text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
                 Portfolio
               </h3>
               <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg lg:text-xl xl:text-2xl">
@@ -245,11 +245,11 @@ function Projects() {
       </div>
 
       {/* Rails */}
-      <div className="pointer-events-none absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
+      <div className="absolute -bottom-2 h-1/4 max-h-none w-full max-w-none bg-[url('/rails.png')] bg-[length:512px_auto] bg-bottom bg-repeat-x sm:bottom-0" />
 
       {/* Train */}
       <div
-        className="pointer-events-none absolute -bottom-2 sm:bottom-0"
+        className="absolute -bottom-2 sm:bottom-0"
         style={{
           transform: `translateX(${trainPosition}px)`,
           transition: isAnimating

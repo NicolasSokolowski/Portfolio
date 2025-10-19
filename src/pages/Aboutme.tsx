@@ -25,20 +25,20 @@ function Aboutme() {
                   et la réalisation de solutions numériques adaptées aux besoins
                   de chaque projet.
                 </div>
-                <div className="mt-5">
+                <div className="mt-2">
                   Mon parcours inclut également une expérience dans la
                   logistique et plus particulièrement le secteur du e-commerce,
                   où j’ai occupé des postes axés sur la résolution de problèmes
                   et le management d’équipe, ce qui m’a permis d’acquérir
                   rigueur, réactivité et sens de l’organisation.
                 </div>
-                <div className="mt-5">
+                <div className="mt-2">
                   Je propose désormais mes compétences pour vous accompagner
                   dans la réalisation de vos projets numériques, qu’ils soient
                   encore en phase de conception ou déjà avancés.
                 </div>
                 <button
-                  className="mr-4 mt-2 pb-12 text-blue-400 sm:pb-0"
+                  className="mr-4 mt-2 text-blue-400"
                   onClick={() => navigate("/services")}
                 >
                   En savoir plus
