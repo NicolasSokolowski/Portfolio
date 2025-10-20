@@ -6,7 +6,7 @@ function Header() {
       <nav className="relative size-full">
         <ol className="flex h-full flex-col items-center justify-center bg-paper px-8 font-istok text-xs font-extrabold text-anthracite sm:flex-row sm:justify-between sm:text-base lg:text-xl xl:text-2xl">
           <li className="flex items-center">NICOLAS SOKOLOWSKI</li>
-          <li className="flex items-center gap-2 p-1 sm:p-0">
+          <li className="z-50 flex items-center gap-2 p-1 sm:p-0">
             <Link
               to="https://github.com/nicolasSokolowski"
               target="_blank"
@@ -34,7 +34,7 @@ function Header() {
               />
             </Link>
             <Link
-              to="/home"
+              to="/tos"
               aria-label="Lien vers les documents du site"
               draggable="false"
             >
@@ -46,7 +46,6 @@ function Header() {
               />
             </Link>
           </li>
-
           <li className="flex items-center">DÉVELOPPEUR FULLSTACK</li>
         </ol>
       </nav>

@@ -122,7 +122,7 @@ function Projects() {
   };
 
   return (
-    <div className="relative flex h-full translate-y-[-12%] justify-center sm:translate-y-[-8%]">
+    <div className="relative flex h-full translate-y-[-12%] sm:translate-y-[-8%]">
       <div className="absolute bottom-[15%] w-full sm:top-[11%]">
         <img
           src="/arrowsign.png"
