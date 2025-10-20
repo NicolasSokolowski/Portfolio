@@ -6,9 +6,9 @@ function AppLayout() {
   return (
     <div className="relative h-screen-dvh overflow-y-auto bg-paper">
       <Header />
-      <div className="h-[88%]">
+      <main className="h-[88%]">
         <Outlet />
-      </div>
+      </main>
       <NavBar />
     </div>
   );

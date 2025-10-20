@@ -1,9 +1,9 @@
 function GeneralCondtionsTerms() {
   return (
-    <div className="text-sm sm:text-base lg:text-lg xl:text-xl">
-      <h3 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
+    <article className="text-sm sm:text-base lg:text-lg xl:text-xl">
+      <h1 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
         Conditions générales d'utilisation
-      </h3>
+      </h1>
       <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
         <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
           1. Object
@@ -62,7 +62,7 @@ function GeneralCondtionsTerms() {
         </p>
         <p>L’utilisateur est invité à les consulter régulièrement.</p>
       </section>
-    </div>
+    </article>
   );
 }
 

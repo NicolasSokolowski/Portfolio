@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "../glitch.css";
 
@@ -43,7 +43,6 @@ function GlitchText({ text }: GlitchTextProps) {
 }
 
 export default function NavBar() {
-  const navigate = useNavigate();
   const location = useLocation();
 
   const menuItems = [
@@ -55,27 +54,30 @@ export default function NavBar() {
   ];
 
   return (
-    <div className="fixed bottom-0 z-30 h-[8%] w-full">
+    <footer
+      className="fixed bottom-0 z-30 h-[8%] w-full"
+      aria-label="Navigation principale du site"
+    >
       <nav className="size-full">
-        <div className="flex h-full items-center justify-between bg-paper px-5 font-istok text-xs font-extrabold text-anthracite xs:px-8 xs:text-sm lg:text-xl xl:text-2xl">
+        <ul className="flex h-full items-center justify-between bg-paper px-5 font-istok text-xs font-extrabold text-anthracite xs:px-8 xs:text-sm lg:text-xl xl:text-2xl">
           {menuItems.map((item) => {
             const isActive = location.pathname === item.path;
             return (
-              <button
+              <NavLink
                 key={item.path}
+                to={item.path}
                 className="relative flex h-full items-center"
-                onClick={() => navigate(item.path)}
               >
                 {isActive ? (
                   <GlitchText text={item.label} />
                 ) : (
                   <span>{item.label}</span>
                 )}
-              </button>
+              </NavLink>
             );
           })}
-        </div>
+        </ul>
       </nav>
-    </div>
+    </footer>
   );
 }

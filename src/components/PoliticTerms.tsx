@@ -1,9 +1,9 @@
 function PoliticTerms() {
   return (
-    <div className="text-sm sm:text-base lg:text-lg xl:text-xl">
-      <h3 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
+    <article className="text-sm sm:text-base lg:text-lg xl:text-xl">
+      <h1 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
         Politique de confidentialité
-      </h3>
+      </h1>
 
       <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
         <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
@@ -46,6 +46,7 @@ function PoliticTerms() {
           <a
             href="https://www.emailjs.com/legal/privacy-policy/"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-400"
           >
             https://www.emailjs.com/legal/privacy-policy/
@@ -72,7 +73,7 @@ function PoliticTerms() {
           contact@sokololab.com.
         </p>
       </section>
-    </div>
+    </article>
   );
 }
 

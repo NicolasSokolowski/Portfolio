@@ -1,9 +1,9 @@
 function MentionsTerms() {
   return (
-    <div className="text-sm sm:text-base lg:text-lg xl:text-xl">
-      <h3 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
+    <article className="text-sm sm:text-base lg:text-lg xl:text-xl">
+      <h1 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
         Mentions légales
-      </h3>
+      </h1>
 
       <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
         <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
@@ -30,6 +30,7 @@ function MentionsTerms() {
           <a
             href="https://www.ovhcloud.com"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-400"
           >
             https://www.ovhcloud.com
@@ -49,7 +50,7 @@ function MentionsTerms() {
           Toute reproduction ou utilisation sans autorisation est interdite.
         </p>
       </section>
-    </div>
+    </article>
   );
 }
 

@@ -1,24 +1,34 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Aboutme() {
-  const navigate = useNavigate();
+  useEffect(() => {
+    document.title =
+      "À propos de moi – Nicolas Sokolowski, Développeur Web Fullstack";
+  }, []);
 
   return (
     <div className="h-full sm:flex sm:items-center sm:justify-center">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center">
+      <section
+        className="flex flex-col sm:flex-row sm:items-center sm:justify-center"
+        aria-labelledby="about-title"
+      >
         <div className="flex justify-center sm:w-1/2">
           <img
             src="/sokolo_coding.png"
-            alt="Dessin de Nicolas devant son PC"
+            alt="Dessin de Nicolas Sokolowski devant son PC"
             draggable="false"
             className="h-auto max-w-full"
           />
         </div>
         <div className="flex flex-col items-center px-5 text-center sm:w-3/4">
           <div className="flex flex-col gap-6 pb-20 text-anthracite sm:w-3/4 sm:gap-12 sm:pb-0 md:gap-8 lg:gap-14">
-            <h2 className="font-licorice text-4xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+            <h1
+              id="about-title"
+              className="font-licorice text-4xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+            >
               À propos de moi
-            </h2>
+            </h1>
 
             <div className="mx-1 flex flex-col font-istok sm:text-sm md:text-sm xl:text-xl 2xl:text-2xl">
               <p>
@@ -39,16 +49,13 @@ function Aboutme() {
                 en phase de conception ou déjà avancés.
               </p>
 
-              <button
-                className="mr-4 mt-4 text-blue-400"
-                onClick={() => navigate("/services")}
-              >
-                En savoir plus
-              </button>
+              <Link to="/services" className="mr-4 mt-4 text-blue-400">
+                En savoir plus sur mes services
+              </Link>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

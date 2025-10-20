@@ -22,6 +22,10 @@ function Contact() {
   const [overlayText, setOverlayText] = useState<string>("");
 
   useEffect(() => {
+    document.title = "Contact – Nicolas Sokolowski, Développeur Web Fullstack";
+  }, []);
+
+  useEffect(() => {
     const updateRows = () => {
       const width = window.innerWidth;
       let calculatedRows = 6;
@@ -141,7 +145,13 @@ function Contact() {
   };
 
   return (
-    <div className="flex size-full items-center justify-center overflow-hidden">
+    <section
+      className="flex size-full items-center justify-center overflow-hidden"
+      aria-labelledby="contact-title"
+    >
+      <h1 id="contact-title" className="sr-only">
+        Formulaire de contact
+      </h1>
       <form
         onSubmit={handleSubmit}
         className="relative z-30 size-full
@@ -167,6 +177,9 @@ function Contact() {
               Hello Nicolas,
               <p className="sm:mt-2">je voulais te parler de :</p>
               <p>
+                <label htmlFor="subject" className="sr-only">
+                  Sujet du message
+                </label>
                 <input
                   id="subject"
                   name="subject"
@@ -179,6 +192,9 @@ function Contact() {
                 />
               </p>
               <p className="mt-1 sm:mt-2">À ce sujet,</p>
+              <label htmlFor="message" className="sr-only">
+                Contenu du message
+              </label>
               <textarea
                 id="message"
                 name="message"
@@ -191,6 +207,9 @@ function Contact() {
               />
               <div className="mt-2 w-full text-start">
                 Adresse e-mail
+                <label htmlFor="email" className="sr-only">
+                  Adresse e-mail
+                </label>
                 <input
                   id="email"
                   name="email"
@@ -215,7 +234,7 @@ function Contact() {
           )}
         </div>
       </form>
-    </div>
+    </section>
   );
 }
 

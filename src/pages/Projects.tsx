@@ -14,6 +14,10 @@ function Projects() {
   const [train, setTrain] = useState("/minitrain.png");
 
   useEffect(() => {
+    document.title = "Projets – Nicolas Sokolowski, Développeur Web Fullstack";
+  }, []);
+
+  useEffect(() => {
     const selectTrain = () => {
       const width = window.innerWidth;
 
@@ -67,7 +71,10 @@ function Projects() {
     updatePositions(); // initial
     window.addEventListener("resize", selectTrain);
     window.addEventListener("resize", updatePositions);
-    return () => window.removeEventListener("resize", updatePositions);
+    return () => {
+      window.removeEventListener("resize", updatePositions);
+      window.removeEventListener("resize", selectTrain);
+    };
   }, []);
 
   // Déplacement du fond selon le projet courant
@@ -122,21 +129,31 @@ function Projects() {
   };
 
   return (
-    <div className="relative flex h-full translate-y-[-12%] sm:translate-y-[-8%]">
+    <section
+      className="relative flex h-full translate-y-[-12%] sm:translate-y-[-8%]"
+      aria-labelledby="projects-title"
+    >
+      <h1 id="projects-title" className="sr-only">
+        Mes projets web et réalisations
+      </h1>
       <div className="absolute bottom-[15%] w-full sm:top-[11%]">
         <img
           src="/arrowsign.png"
+          role="button"
           alt="Flèche directionnelle inversée"
           draggable="false"
           className={`${currentProject === 0 ? "hidden" : "absolute left-0 ml-3 w-14 rotate-180 xs:ml-5 xs:w-20 sm:ml-10 sm:w-24 lg:ml-12"}`}
           onClick={() => moveTrain(currentProject - 1)}
+          onKeyDown={(e) => e.key === "Enter" && moveTrain(currentProject - 1)}
         />
         <img
           src="/arrowsign.png"
           alt="Flèche directionnelle"
+          role="button"
           draggable="false"
           className={`${currentProject === 2 ? "hidden " : "mr-3 w-14 xs:mr-5 xs:w-20 sm:mr-10 sm:w-24 lg:mr-12"} absolute right-0`}
           onClick={() => moveTrain(currentProject + 1)}
+          onKeyDown={(e) => e.key === "Enter" && moveTrain(currentProject + 1)}
         />
       </div>
       <div
@@ -146,7 +163,10 @@ function Projects() {
         }}
       >
         {showProjectContent && currentProject === 0 && (
-          <div className="relative flex h-2/3 w-full flex-col items-center justify-center gap-2 bg-anthracite/50 p-2 md:flex-row md:gap-12 lg:items-center">
+          <article
+            aria-labelledby="snapcard-title"
+            className="relative flex h-2/3 w-full flex-col items-center justify-center gap-2 bg-anthracite/50 p-2 md:flex-row md:gap-12 lg:items-center"
+          >
             <div className="flex h-1/2 w-4/5 items-center justify-center gap-10 xs:gap-16 sm:gap-12 md:w-[30%] md:rounded-2xl">
               <video
                 src="/snapcard.mov"
@@ -154,21 +174,27 @@ function Projects() {
                 loop
                 muted
                 playsInline
+                aria-label="Vidéo de démonstration du projet Snapcard"
                 className="w-1/2 rounded-2xl opacity-70 grayscale [mask-image:radial-gradient(circle_at_center,white_40%,transparent_80%)] [mask-position:center]
              [mask-repeat:no-repeat]
              [mask-size:100%_100%] xs:w-40 sm:w-48 md:w-80"
               />
-              <h3 className="w-full text-center font-licorice text-5xl text-paper xs:text-8xl sm:text-9xl md:hidden">
+              <h2 className="w-full text-center font-licorice text-5xl text-paper xs:text-8xl sm:text-9xl md:hidden">
                 Snapcard
-              </h3>
+              </h2>
             </div>
             <div className="relative flex h-2/5 w-full flex-col justify-center rounded-xl px-4 text-paper grayscale md:w-1/2 md:translate-y-0 md:justify-center md:rounded-2xl">
-              <h3 className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl">
+              <h2
+                id="snapcard-title"
+                className="hidden text-center font-licorice text-paper md:block md:text-6xl lg:text-7xl xl:text-8xl"
+              >
                 Snapcard
-              </h3>
+              </h2>
               <Link
                 to="https://playsnapcard.com"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visiter le site Snapcard"
                 className="absolute right-5 top-[-15%] invert lg:-right-10 lg:-top-1/4"
               >
                 <img
@@ -195,14 +221,20 @@ function Projects() {
                 </p>
               </div>
             </div>
-          </div>
+          </article>
         )}
         {showProjectContent && currentProject === 1 && (
-          <div className="relative flex h-2/3 w-full items-center justify-center bg-anthracite/50">
+          <article
+            aria-labelledby="portfolio-title"
+            className="relative flex h-2/3 w-full items-center justify-center bg-anthracite/50"
+          >
             <div className="flex h-3/4 flex-col justify-center px-5 text-paper">
-              <h3 className="flex h-1/3 items-start justify-center text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl">
+              <h2
+                id="portfolio-title"
+                className="flex h-1/3 items-start justify-center text-center font-licorice text-6xl opacity-80 sm:text-7xl md:text-8xl"
+              >
                 Portfolio
-              </h3>
+              </h2>
               <div className="px-5 text-center font-istok text-sm font-extrabold opacity-90 sm:text-base md:text-lg lg:text-xl xl:text-2xl">
                 <p className="mb-5">
                   Ce portfolio centralise mes projets et sert de carte de visite
@@ -215,14 +247,20 @@ function Projects() {
                 <p>TypeScript, React, TailwindCSS</p>
               </div>
             </div>
-          </div>
+          </article>
         )}
         {showProjectContent && currentProject === 2 && (
-          <div className="relative flex h-2/3 w-full items-center bg-anthracite/50">
+          <article
+            aria-labelledby="empty-title"
+            className="relative flex h-2/3 w-full items-center bg-anthracite/50"
+          >
             <div className="flex w-full flex-col items-center px-5 text-paper">
-              <h3 className="w-full p-2 text-center font-licorice text-6xl xs:p-8 sm:text-7xl md:text-8xl">
+              <h2
+                id="empty-title"
+                className="w-full p-2 text-center font-licorice text-6xl xs:p-8 sm:text-7xl md:text-8xl"
+              >
                 Ce conteneur est vide...
-              </h3>
+              </h2>
               <div className="w-2/3 px-5 text-center font-istok text-xs font-extrabold xs:text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl">
                 <p className="mt-5">...et il est disponible !</p>
                 <p>
@@ -240,7 +278,7 @@ function Projects() {
                 </p>
               </div>
             </div>
-          </div>
+          </article>
         )}
       </div>
 
@@ -264,7 +302,7 @@ function Projects() {
           className="max-h-none w-[512px] max-w-none"
         />
       </div>
-    </div>
+    </section>
   );
 }
 
