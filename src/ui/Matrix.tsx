@@ -133,7 +133,7 @@ export default function MatrixDiv({
       <canvas ref={canvasRef} className="absolute inset-0 block" />
 
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="font-matrix text-sm tracking-wider text-green-300 drop-shadow-[0_2px_6px_rgba(0,255,70,0.25)] md:text-base">
+        <div className="animate-pulse font-matrix text-sm tracking-wider text-green-300 drop-shadow-[0_2px_6px_rgba(0,255,70,0.25)] md:text-base lg:text-xl">
           <span className="opacity-80">{overlayText}</span>
         </div>
       </div>
