@@ -1,12 +1,14 @@
 function PoliticTerms() {
   return (
-    <div className="h-full text-xl">
-      <h3 className="text-center text-6xl font-extrabold">
+    <div className="text-sm sm:text-base lg:text-lg xl:text-xl">
+      <h3 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
         Politique de confidentialité
       </h3>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">1. Collecte des données</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          1. Collecte des données
+        </h4>
         <p className="mt-2">
           Ce site ne collecte ni ne stocke de données personnelles.
         </p>
@@ -17,8 +19,10 @@ function PoliticTerms() {
         </p>
       </section>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">2. Finalité</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          2. Finalité
+        </h4>
         <p className="mt-2">
           Les données (nom, e-mail, message) sont utilisées uniquement pour
           répondre à la demande de contact. Elles ne sont pas enregistrées ni
@@ -26,8 +30,10 @@ function PoliticTerms() {
         </p>
       </section>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">3. Service tiers : EmailJS</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          3. Service tiers : EmailJS
+        </h4>
         <p className="mt-2">
           L’envoi du message est géré par EmailJS, un service externe.
         </p>
@@ -47,14 +53,18 @@ function PoliticTerms() {
         </p>
       </section>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">4. Sécurité</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          4. Sécurité
+        </h4>
         <p className="mt-2">La connexion au site est sécurisée (HTTPS).</p>
         <p>Aucune donnée sensible n’est demandée.</p>
       </section>
 
-      <section className="mt-10 pb-[2%]">
-        <h4 className="text-2xl font-bold">5. Droits des utilisateurs</h4>
+      <section className="mt-5 pb-[2%] sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          5. Droits des utilisateurs
+        </h4>
         <p className="mt-2">
           Conformément au Règlement Général sur la Protection des Données
           (RGPD), l’utilisateur peut contacter l’éditeur pour toute question

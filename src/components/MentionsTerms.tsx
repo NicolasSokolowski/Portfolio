@@ -1,18 +1,24 @@
 function MentionsTerms() {
   return (
-    <div className="h-full text-xl">
-      <h3 className="text-center text-6xl font-extrabold">Mentions légales</h3>
+    <div className="text-sm sm:text-base lg:text-lg xl:text-xl">
+      <h3 className="text-center text-3xl font-extrabold sm:text-4xl lg:text-5xl xl:text-6xl">
+        Mentions légales
+      </h3>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">Éditeur du site :</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          Éditeur du site :
+        </h4>
         <p className="mt-2">Ce site est édité par Nicolas Sokolowski.</p>
         <p>Adresse : FRANCE</p>
         <p>E-mail : contact@sokololab.com</p>
         <p>Responsable de la publication : Nicolas Sokolowski</p>
       </section>
 
-      <section className="mt-10">
-        <h4 className="text-2xl font-bold">Hébergement :</h4>
+      <section className="mt-5 sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          Hébergement :
+        </h4>
         <p className="mt-2">Le site est hébergé par OVH SAS,</p>
         <p>société au capital de 10 174 560 €,</p>
         <p>
@@ -31,8 +37,10 @@ function MentionsTerms() {
         </p>
       </section>
 
-      <section className="mt-10 pb-[2%]">
-        <h4 className="text-2xl font-bold">Propriété intellectuelle :</h4>
+      <section className="mt-5 pb-[2%] sm:mt-6 lg:mt-8 xl:mt-10">
+        <h4 className="text-base font-bold sm:text-lg lg:text-xl xl:text-2xl">
+          Propriété intellectuelle :
+        </h4>
         <p className="mt-2">
           L’ensemble des contenus (textes, images, graphismes, logos, etc.)
           présent sur ce site est protégé par le droit d’auteur.
