@@ -67,6 +67,7 @@ export default function NavBar() {
                 key={item.path}
                 to={item.path}
                 className="relative flex h-full items-center"
+                draggable="false"
               >
                 {isActive ? (
                   <GlitchText text={item.label} />

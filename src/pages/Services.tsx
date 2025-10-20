@@ -91,6 +91,7 @@ function Services() {
                     className="mr-4 mt-2 text-end text-blue-400"
                     onClick={() => navigate("/contact")}
                     aria-label="Aller à la page de contact"
+                    draggable="false"
                   >
                     Me contacter
                   </button>

@@ -15,6 +15,7 @@ function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Lien vers mon profil Github"
+              draggable="false"
             >
               <img
                 src="/githublogo.png"
@@ -28,6 +29,7 @@ function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Lien vers mon profil LinkedIn"
+              draggable="false"
             >
               <img
                 src="/linkedinlogo.png"

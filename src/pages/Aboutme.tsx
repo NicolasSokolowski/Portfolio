@@ -49,7 +49,11 @@ function Aboutme() {
                 en phase de conception ou déjà avancés.
               </p>
 
-              <Link to="/services" className="mr-4 mt-4 text-blue-400">
+              <Link
+                to="/services"
+                className="mr-4 mt-4 text-blue-400"
+                draggable="false"
+              >
                 En savoir plus sur mes services
               </Link>
             </div>

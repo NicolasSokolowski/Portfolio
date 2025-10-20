@@ -196,6 +196,7 @@ function Projects() {
                 rel="noopener noreferrer"
                 aria-label="Visiter le site Snapcard"
                 className="absolute right-5 top-[-15%] invert lg:-right-10 lg:-top-1/4"
+                draggable="false"
               >
                 <img
                   src="/external_link.png"
