@@ -130,7 +130,7 @@ function Projects() {
 
   return (
     <section
-      className="relative flex h-full translate-y-[-12%] sm:translate-y-[-8%]"
+      className="relative flex h-full translate-y-[-12%] overflow-hidden sm:translate-y-[-8%]"
       aria-labelledby="projects-title"
     >
       <h1 id="projects-title" className="sr-only">
